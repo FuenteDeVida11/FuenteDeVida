@@ -12,13 +12,32 @@ function setupVideoFallback(videoSelector, posterSelector) {
     video.style.display = "none";
   };
 
-  video.addEventListener("error", showPoster, true);
+  const showVideo = () => {
+    poster.style.display = "none";
+    video.style.display = "block";
+  };
 
-  const source = video.querySelector("source");
+  const sources = Array.from(video.querySelectorAll("source"));
 
-  if (source) {
-    source.addEventListener("error", showPoster);
+  // Chromium bloquea algunos MP4 abiertos directamente desde file://.
+  // En esa vista local, usa los mismos archivos publicados por el sitio.
+  if (window.location.protocol === "file:") {
+    sources.forEach((source) => {
+      if (source.dataset.webSrc) source.src = source.dataset.webSrc;
+    });
+    video.load();
   }
+
+  let failedSources = 0;
+  sources.forEach((source) => {
+    source.addEventListener("error", () => {
+      failedSources += 1;
+      if (failedSources === sources.length) showPoster();
+    });
+  });
+
+  video.addEventListener("canplay", showVideo);
+  video.addEventListener("error", showPoster);
 }
 
 setupVideoFallback(".hero-video", ".hero-poster");

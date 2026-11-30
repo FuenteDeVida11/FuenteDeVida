@@ -33,7 +33,7 @@ A static, multi-page website for Fuente de Vida, a Christian church in Madison, 
 - **Spam protection without a backend.** Since the contact/registration form has no server of its own (EmailJS handles delivery), abuse mitigation is done entirely client-side: an invisible honeypot field, a `sessionStorage`-based cooldown (not `localStorage`, to avoid persistent cross-session tracking), and a disabled submit button during in-flight requests.
 - **Subresource Integrity pinned to real, verified hashes.** Every third-party script/stylesheet loaded from a CDN (Leaflet, Font Awesome, EmailJS) ships with an `integrity` attribute computed from the actual bytes served by that CDN at the pinned version — not guessed — so a compromised or tampered CDN response would simply fail to load rather than execute.
 - **Defensive parsing of third-party API responses.** The Bible-lookup fetches validate response shape before touching the DOM and render results with `textContent`/DOM nodes instead of `innerHTML`, so a malformed or malicious API response can't inject markup into the page.
-- **UTF-8 encoding bug hunting.** Several pages had mojibake (`Ã±`, `¿` placeholders) from earlier encoding mishaps; the `python/` folder contains small one-off scripts (`fix_encoding.py`, `fix_final.py`, `clean_styles.py`) used to detect and repair corrupted characters in the committed HTML/CSS.
+- **Security review tooling.** `.github/scripts/security-audit.js` checks for likely secrets, broken local references, unsafe external links, and unpinned GitHub Actions in CI.
 
 ## Project Structure
 
@@ -46,9 +46,8 @@ A static, multi-page website for Fuente de Vida, a Christian church in Madison, 
 ├── js/                      # Shared scripts (e.g. scroll-to-top.js)
 ├── jpg/                     # Site images
 ├── html/                    # Secondary pages (sermons, cell groups, leadership, events, etc.)
-├── python/                  # One-off maintenance scripts (encoding fixes)
 ├── docs/                    # Documentation assets (e.g. preview screenshot)
-└── .github/workflows/       # CI (HTML validation)
+└── .github/                 # CI, Dependabot, and repository security checks
 ```
 
 ## Running Locally

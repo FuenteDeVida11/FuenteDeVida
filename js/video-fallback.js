@@ -18,6 +18,15 @@ function setupVideoFallback(videoSelector, posterSelector) {
   };
 
   const sources = Array.from(video.querySelectorAll("source"));
+  const mobileSource = sources[0];
+  const desktopSource = sources[1];
+  const narrowViewport = window.matchMedia
+    ? window.matchMedia("(max-width: 640px)")
+    : { matches: true };
+
+  if (mobileSource && desktopSource && !narrowViewport.matches) {
+    mobileSource.remove();
+  }
   const motionPreference = window.matchMedia
     ? window.matchMedia("(prefers-reduced-motion: reduce)")
     : { matches: false };

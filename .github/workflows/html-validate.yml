@@ -23,7 +23,7 @@ jobs:
         run: node .github/scripts/security-audit.js
 
       - name: Run HTML5 Validator
-        uses: Cyb3r-Jak3/html5validator-action@6f62a310ddc3c79a97ec2ba0f85253a5ea356688 # v7.2.0
+        uses: Cyb3r-Jak3/html5validator-action@41633d488eb36e18fd1a95ffc83daf1bf22a75bd # v7.2.0
         with:
           root: .
           # Only *.html files are checked; CSS/SVG validation stays off to avoid

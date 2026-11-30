@@ -5,9 +5,8 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com https://*.tile.openstreetmap.org; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://biblia-api.qhar.in https://cdn.jsdelivr.net https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.googletagmanager.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com https://*.tile.openstreetmap.org https://www.googletagmanager.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://biblia-api.qhar.in https://cdn.jsdelivr.net https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
@@ -121,13 +120,13 @@
     />
   </head>
   <body>
-    <nav>
+    <nav aria-label="Navegación principal" data-i18n-aria="nav.primary">
       <a
         href="../index.html"
         class="nav-brand"
         aria-label="Inicio - Fuente de Vida"
       >
-        <img
+        <img decoding="async"
           src="../jpg/logo-sin-fondo2.png"
           alt="Logo Fuente de Vida"
           width="48"
@@ -155,7 +154,7 @@
       </ul>
 
       <div class="nav-actions">
-        <button
+        <button type="button"
           class="menu-hamburguesa"
           id="menuBtn"
           aria-label="Abrir menú de navegación"
@@ -170,7 +169,7 @@
         </button>
       </div>
     </nav>
-    
+
     <!-- ===== BARRAS LATERALES FIJAS ===== -->
     <div class="side-bar side-bar-left">
       <div class="side-bar-icons">
@@ -231,14 +230,13 @@
     <!-- ===== MENÚ OVERLAY DESPLEGABLE ===== -->
     <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
 
-    <div
-      id="menuOverlay"
+    <div id="menuOverlay"
       class="menu-overlay"
       aria-hidden="true"
       role="dialog"
       aria-modal="true"
       aria-label="Menú principal"
-    >
+     inert>
       <div class="menu-overlay-backdrop" aria-hidden="true"></div>
 
       <div class="menu-overlay-header">
@@ -247,7 +245,7 @@
           class="menu-overlay-logo"
           aria-label="Inicio - Fuente de Vida"
         >
-          <img
+          <img decoding="async"
             src="../jpg/logo-sin-fondo2.png"
             alt="Logo Fuente de Vida"
             width="52"
@@ -256,7 +254,7 @@
           />
         </a>
 
-        <button
+        <button type="button"
           class="menu-overlay-close"
           id="menuCloseBtn"
           aria-label="Cerrar menú"
@@ -409,10 +407,13 @@
     <script src="../js/icons.js" defer></script>
 
     <main id="main">
+      <h1 class="sr-only" data-i18n="meta.ultimo-sermon.title">
+        Sermones | Fuente de Vida
+      </h1>
       <header class="hero-header" aria-label="Portada">
         <video
           class="hero-video"
-          autoplay
+
           muted
           loop
           playsinline
@@ -424,7 +425,7 @@
           <source src="../mp4/sermon.mp4" type="video/mp4" />
         </video>
 
-        <img
+        <img decoding="async"
           class="hero-poster"
           src="../jpg/back-creencias.JPG"
           alt=""
@@ -479,14 +480,9 @@
        -->
 
         <ul class="sermon-list">
-          
+
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/lFQ5u8AlntM/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/lFQ5u8AlntM/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -502,12 +498,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/siJDxbfYgqw/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/siJDxbfYgqw/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -523,12 +514,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/4LDZ12030K8/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/4LDZ12030K8/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -544,12 +530,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/0c04pTIHK84/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/0c04pTIHK84/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -565,12 +546,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/-pdwGPOJsl0/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/-pdwGPOJsl0/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -584,14 +560,9 @@
               <span> Bilingüe</span>
             </div>
           </li>
-          
+
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/byKd9DaeqJA/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/byKd9DaeqJA/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -605,14 +576,9 @@
               <span> Español</span>
             </div>
           </li>
-          
+
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/jkvcBRha2iI/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/jkvcBRha2iI/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -626,14 +592,9 @@
               <span> Bilingüe</span>
             </div>
           </li>
-         
+
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/ANJhLJUeOP0/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/ANJhLJUeOP0/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -647,18 +608,13 @@
               <span> Español</span>
             </div>
           </li>
-          
+
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/oXatBlLhx-c/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/oXatBlLhx-c/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
-                href="https://youtu.be/oXatBlLhx-c?si=-fyPy9C4m262XTzt
+                href="https://youtu.be/oXatBlLhx-c?si=-fyPy9C4m262XTzt"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -668,14 +624,9 @@
               <span> Bilingüe</span>
             </div>
           </li>
-         
+
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/5YiWxGzXQRY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/5YiWxGzXQRY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -691,12 +642,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/ThMTmakw-44/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/ThMTmakw-44/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -712,12 +658,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/vLcOqRbDuew/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/vLcOqRbDuew/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -733,12 +674,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/sOm3fAHUfKk/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/sOm3fAHUfKk/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -754,12 +690,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/tanDeqeQjgg/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/tanDeqeQjgg/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -775,12 +706,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/6ka5Tt7oQS4/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/6ka5Tt7oQS4/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -796,12 +722,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/Yzbw4sZ7czM/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/Yzbw4sZ7czM/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -817,12 +738,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/Ti9xc6pd9vo/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/Ti9xc6pd9vo/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -838,12 +754,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/52oFhepV2qo/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/52oFhepV2qo/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -859,12 +770,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/pia9lrgxWhw/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/pia9lrgxWhw/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -880,12 +786,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/XS-a_EQUu28/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/XS-a_EQUu28/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -901,12 +802,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/V2dd6g7uwNQ/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/V2dd6g7uwNQ/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -922,12 +818,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/dNl803VlF24/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/dNl803VlF24/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -943,12 +834,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/_-So_5oAAtY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/_-So_5oAAtY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -964,12 +850,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/CNgYnbbtz28/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/CNgYnbbtz28/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -985,12 +866,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/Az8dxQW82V8/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/Az8dxQW82V8/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1007,12 +883,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/P9Qt4-qqByQ/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/P9Qt4-qqByQ/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1028,12 +899,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/U1NxJMTs1K0/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/U1NxJMTs1K0/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1050,12 +916,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/sKgGaA_HlXY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/sKgGaA_HlXY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1072,12 +933,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/WiFvhIBskRs/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/WiFvhIBskRs/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1093,12 +949,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/ufZWrhgvQ04/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/ufZWrhgvQ04/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1114,12 +965,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/KV7ZfVxdTdM/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/KV7ZfVxdTdM/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1135,12 +981,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/UyIH8G9hHzw/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/UyIH8G9hHzw/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1156,12 +997,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/SxNSEeXzYLg/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/SxNSEeXzYLg/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1177,12 +1013,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/_vea2Fbl4JM/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/_vea2Fbl4JM/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1198,12 +1029,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/RngSHgsWPSs/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/RngSHgsWPSs/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1219,12 +1045,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/RmXUi1H3gNg/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/RmXUi1H3gNg/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1240,12 +1061,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/gSaA78VEBrY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/gSaA78VEBrY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1262,12 +1078,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/6ZImDAGt-ZA/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/6ZImDAGt-ZA/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1283,12 +1094,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/NRtAeRzPxKs/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/NRtAeRzPxKs/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1304,12 +1110,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/iGqoLAUP5m0/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/iGqoLAUP5m0/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1325,12 +1126,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/WB6zkVV_-yk/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/WB6zkVV_-yk/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1346,12 +1142,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/zDEt7imbRPg/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/zDEt7imbRPg/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1367,12 +1158,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/kt_9Lp6lbF8/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/kt_9Lp6lbF8/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1388,12 +1174,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/9XKBEsCX8tg/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/9XKBEsCX8tg/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1409,12 +1190,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/bAjugeZ9AeE/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/bAjugeZ9AeE/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1430,12 +1206,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/doalrNISdyo/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/doalrNISdyo/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1451,12 +1222,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/CpFrMlzMN7c/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/CpFrMlzMN7c/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1472,12 +1238,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/3m--oQkklmU/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/3m--oQkklmU/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1493,12 +1254,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/55PfRj9JeJ4/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/55PfRj9JeJ4/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1514,12 +1270,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/DbzfUDNDJ8o/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/DbzfUDNDJ8o/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1535,12 +1286,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/owC5UZiRwg0/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/owC5UZiRwg0/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1556,12 +1302,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/bzJJOqwbFKI/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/bzJJOqwbFKI/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1577,12 +1318,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/RXgogj7LxAY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/RXgogj7LxAY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1598,12 +1334,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/CUi0I-eefgE/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/CUi0I-eefgE/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1619,12 +1350,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/ahY5KWs68Jw/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/ahY5KWs68Jw/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1640,12 +1366,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/i7ojk9kgV7w/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/i7ojk9kgV7w/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1661,12 +1382,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/eX4sw1ZFTcY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/eX4sw1ZFTcY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1682,12 +1398,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/flAvZzFlZVE/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/flAvZzFlZVE/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1703,12 +1414,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/yk18Iw3aGSQ/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/yk18Iw3aGSQ/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1724,12 +1430,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/vhRQsEYQ-nM/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/vhRQsEYQ-nM/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1745,12 +1446,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/I1-QkPig6sc/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/I1-QkPig6sc/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1766,12 +1462,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/XScoK3YwLu0/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/XScoK3YwLu0/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1787,12 +1478,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/XMga6RBoYsU/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/XMga6RBoYsU/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1808,12 +1494,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/QsPOWc8tkKU/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/QsPOWc8tkKU/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1829,12 +1510,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/qnDL_kcjCmE/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/qnDL_kcjCmE/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1850,12 +1526,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/tHHtHddCUbA/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/tHHtHddCUbA/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1871,12 +1542,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/o6jqpGvSF6M/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/o6jqpGvSF6M/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1892,12 +1558,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/eMuzW7UP89U/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/eMuzW7UP89U/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1913,12 +1574,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/51aXsjzPzxY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/51aXsjzPzxY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1934,12 +1590,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/0wt8gWgUtao/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/0wt8gWgUtao/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1955,12 +1606,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/EHADF1Kt6PE/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/EHADF1Kt6PE/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1976,12 +1622,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/sIYkr7z-8a4/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/sIYkr7z-8a4/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -1997,12 +1638,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/OW2CIVY4o6Q/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/OW2CIVY4o6Q/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2018,12 +1654,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/_Gbif6AsUi4/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/_Gbif6AsUi4/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2039,12 +1670,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/uvU_e2uZmUg/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/uvU_e2uZmUg/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2060,12 +1686,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/4qZ4I8G2B-U/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/4qZ4I8G2B-U/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2081,12 +1702,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/qt7cDsMQ3VE/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/qt7cDsMQ3VE/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2102,12 +1718,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/eJj-Z_n9WUY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/eJj-Z_n9WUY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2123,12 +1734,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/lbnF-QBRcHI/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/lbnF-QBRcHI/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2144,12 +1750,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/t0Ml6HhRhkw/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/t0Ml6HhRhkw/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2165,12 +1766,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/bX2S96b9StU/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/bX2S96b9StU/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2186,12 +1782,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/fAGsJaU7O4A/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/fAGsJaU7O4A/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2207,12 +1798,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/smRle8XNf5Q/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/smRle8XNf5Q/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2228,12 +1814,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/AgRlSxLLkao/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/AgRlSxLLkao/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2249,12 +1830,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/ErSl0vmA9t8/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/ErSl0vmA9t8/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2270,12 +1846,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/utK1zRzaf4M/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/utK1zRzaf4M/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2290,12 +1861,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/jBfVX8XM-mE/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/jBfVX8XM-mE/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2311,12 +1877,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/wKZzAsu5_Ek/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/wKZzAsu5_Ek/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2331,12 +1892,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/Pp6UGCJ4pX4/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/Pp6UGCJ4pX4/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2351,12 +1907,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/ubkUzAtLJOU/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/ubkUzAtLJOU/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2371,12 +1922,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/yo-lcPeBgio/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/yo-lcPeBgio/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2391,12 +1937,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/v1xa1ANldNo/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/v1xa1ANldNo/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2411,12 +1952,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/cUmjuYODkCc/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/cUmjuYODkCc/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2431,12 +1967,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/L3joKHG6578/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/L3joKHG6578/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2451,12 +1982,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/yVpFa1l4m5c/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/yVpFa1l4m5c/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2471,12 +1997,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/Wh_CF71JxE8/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/Wh_CF71JxE8/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2491,12 +2012,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/VlNhgwuAlW0/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/VlNhgwuAlW0/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2511,12 +2027,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/4vqf0j22sTY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/4vqf0j22sTY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2531,12 +2042,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/TFIQSxVcAy8/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/TFIQSxVcAy8/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2551,12 +2057,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/aPJGDXrkJQQ/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/aPJGDXrkJQQ/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2571,12 +2072,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/YTnmI1XGCQk/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/YTnmI1XGCQk/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2591,12 +2087,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/Rl7i1zZu9MY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/Rl7i1zZu9MY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2611,12 +2102,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/K4FZ-tvari4/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/K4FZ-tvari4/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2632,12 +2118,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/vsyQZ7Jql5I/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/vsyQZ7Jql5I/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2652,12 +2133,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/gUvjkZrWdCw/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/gUvjkZrWdCw/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2672,12 +2148,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/e8vJ-Srou8U/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/e8vJ-Srou8U/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2692,12 +2163,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/QwcdUgZ6sgw/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/QwcdUgZ6sgw/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2712,12 +2178,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/yNXhlrjW7S8/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/yNXhlrjW7S8/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2732,12 +2193,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/PzsKm19IvCU/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/PzsKm19IvCU/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2752,12 +2208,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/Ftyiai3oRqA/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/Ftyiai3oRqA/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2772,12 +2223,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/D84uqtBMBYI/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/D84uqtBMBYI/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2792,12 +2238,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/EUy3z1vEqdE/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/EUy3z1vEqdE/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2812,12 +2253,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/gyvmMCkzblQ/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/gyvmMCkzblQ/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2832,12 +2268,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/-icD__zKa60/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/-icD__zKa60/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2852,12 +2283,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/ZoYKc_2RTfw/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/ZoYKc_2RTfw/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2872,12 +2298,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/4a_qVpF6T7M/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/4a_qVpF6T7M/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2892,12 +2313,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/1VXQp2NJYog/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/1VXQp2NJYog/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2912,12 +2328,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/LhovdWFCtdc/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/LhovdWFCtdc/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2932,12 +2343,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/Gf18KK5ERnM/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/Gf18KK5ERnM/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2952,12 +2358,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/RBtZ6S47dHk/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/RBtZ6S47dHk/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2972,12 +2373,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/CdtAZk-bbck/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/CdtAZk-bbck/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -2992,12 +2388,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/xu_8ZoQZuJE/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/xu_8ZoQZuJE/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3012,12 +2403,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/IzIDTDCjytY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/IzIDTDCjytY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3032,12 +2418,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/QPd8fy4Xbm0/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/QPd8fy4Xbm0/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3052,12 +2433,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/6TBdKWdHb8w/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/6TBdKWdHb8w/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3072,12 +2448,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/HeTBlOwUBDs/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/HeTBlOwUBDs/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3092,12 +2463,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/7tu1RK_UCRo/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/7tu1RK_UCRo/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3112,12 +2478,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/EuNqdP5whRg/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/EuNqdP5whRg/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3132,12 +2493,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/6FCYSkiXJ_M/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/6FCYSkiXJ_M/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3152,12 +2508,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/yBuCoGEzlR8/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/yBuCoGEzlR8/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3172,12 +2523,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/jQIn2l9zzDc/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/jQIn2l9zzDc/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3193,12 +2539,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/YHAUCZZLOT4/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/YHAUCZZLOT4/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3213,12 +2554,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/Iu7SQ1OAXFU/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/Iu7SQ1OAXFU/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3233,12 +2569,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/MohA_BcX_NI/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/MohA_BcX_NI/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3253,12 +2584,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/lajuAwNw5PU/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/lajuAwNw5PU/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3273,12 +2599,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/mzULkw08Uzw/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/mzULkw08Uzw/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3293,12 +2614,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/ijZH7iAp0xY/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/ijZH7iAp0xY/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3313,12 +2629,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/DcnkmBMBNz4/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/DcnkmBMBNz4/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3333,12 +2644,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/24jBIbu1jUc/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/24jBIbu1jUc/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3353,12 +2659,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/24jBIbu1jUc/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/24jBIbu1jUc/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3373,12 +2674,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/X_dsFS8g-hs/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/X_dsFS8g-hs/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3393,12 +2689,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/Eo20NnXIKCo/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/Eo20NnXIKCo/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3413,12 +2704,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/m9QtshhwB50/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/m9QtshhwB50/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3433,12 +2719,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/u4oRPtZDjsE/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/u4oRPtZDjsE/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3453,12 +2734,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/7SCrDPyspCE/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/7SCrDPyspCE/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3473,12 +2749,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/pwKU7R3mKBk/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/pwKU7R3mKBk/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3493,12 +2764,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/GrNXIKZLFUc/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/GrNXIKZLFUc/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3513,72 +2779,73 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/SQUJhXbR3j8/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/SQUJhXbR3j8/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
                 href="https://www.youtube.com/live/SQUJhXbR3j8?si=JXT3tO9xCpfkfXZ2"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Somos un puente de conexion | Jorge Macias</a
+                >Somos un puente de conexión | Jorge Macías</a
               >
 
-              <span>Español</span>
+              <span>Bilingüe</span>
+              <a
+                class="sermon-transcript-link"
+                href="transcripciones/somos-un-puente-de-conexion.html"
+                data-transcript-en="transcripciones/somos-un-puente-de-conexion-en.html"
+                data-i18n="sermones.transcriptLink"
+                >Leer transcripción</a
+              >
             </div>
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/0_Q8bIepFWM/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/0_Q8bIepFWM/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
                 href="https://www.youtube.com/live/0_Q8bIepFWM?si=jIwNlh9bH6Hm7tzn"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Renovacion | Luis Rosas</a
+                >Renovación | Luis Rosas</a
               >
 
-              <span>Español</span>
+              <span>Bilingüe</span>
+              <a
+                class="sermon-transcript-link"
+                href="transcripciones/renovacion.html"
+                data-transcript-en="transcripciones/renovacion-en.html"
+                data-i18n="sermones.transcriptLink"
+                >Leer transcripción</a
+              >
             </div>
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/xGKpTYg-0rg/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/xGKpTYg-0rg/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
                 href="https://www.youtube.com/live/xGKpTYg-0rg?si=oQwLDGVpbY--n0CC"
                 target="_blank"
                 rel="noopener noreferrer"
-                >El poder de la palabra permanece | Omar Falcon</a
+               >El poder de la Palabra: fruto que permanece | Omar Falcón</a
               >
 
               <span>Bilingüe</span>
+              <a
+                class="sermon-transcript-link"
+                href="transcripciones/el-poder-de-la-palabra-fruto-que-permanece.html"
+                data-transcript-en="transcripciones/el-poder-de-la-palabra-fruto-que-permanece-en.html"
+                data-i18n="sermones.transcriptLink"
+                >Leer transcripción</a
+              >
             </div>
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/dk2xz-8ysZc/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/dk2xz-8ysZc/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3600,12 +2867,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/CMQ0gAudop0/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/CMQ0gAudop0/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3627,12 +2889,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/MHmYT0bQU4Y/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/MHmYT0bQU4Y/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3654,12 +2911,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/oMPeebWxtYo/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/oMPeebWxtYo/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3681,12 +2933,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/5LSAesNdxLA/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/5LSAesNdxLA/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3708,12 +2955,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/1YgfDLb2wSo/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/1YgfDLb2wSo/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3735,12 +2977,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/2WCKRY2Y2aU/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/2WCKRY2Y2aU/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3755,12 +2992,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/phWyE4zFllM/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/phWyE4zFllM/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3782,12 +3014,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/FArZ4W2MC3o/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/FArZ4W2MC3o/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3809,12 +3036,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/WhNVJCyomUg/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/WhNVJCyomUg/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3829,12 +3051,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/2gdg6rJJ9s8/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/2gdg6rJJ9s8/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3856,12 +3073,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/6RHqMAMQcQ0/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/6RHqMAMQcQ0/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3883,12 +3095,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/WhNVJCyomUg/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/WhNVJCyomUg/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3910,12 +3117,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/3p-S95oUncw/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/3p-S95oUncw/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3937,12 +3139,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/cQTnBNeqbfU/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/cQTnBNeqbfU/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3964,12 +3161,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/GHHduhXYi5k/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/GHHduhXYi5k/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -3991,12 +3183,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/VqdkNHeZvqQ/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/VqdkNHeZvqQ/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -4011,12 +3198,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/HbaqB-KqFMw/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/HbaqB-KqFMw/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a
@@ -4038,12 +3220,7 @@
           </li>
 
           <li>
-            <div
-              class="sermon-thumbnail"
-              style="
-                background-image: url(&quot;https://img.youtube.com/vi/sru34WGzkmA/mqdefault.jpg&quot;);
-              "
-            ></div>
+            <div class="sermon-thumbnail" data-background="https://img.youtube.com/vi/sru34WGzkmA/mqdefault.jpg" aria-hidden="true"></div>
 
             <div class="sermon-info">
               <a

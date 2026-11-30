@@ -16,9 +16,9 @@ const cellsData = [
     pastorDeRed: "Jorge Mac¿as",
     lideresDecelula: "Jorge Mac¿as",
     timoteo: "Jorge Jr",
-    address: "1228 W South St",
-    lat: 42.92763550627386,
-    lng: -89.23788327451953,
+    zone: "Zona sur-este de Madison",
+    lat: 42.9,
+    lng: -89.2,
     dia: "Sabado",
     hora: "7:00 pm",
   },
@@ -28,9 +28,9 @@ const cellsData = [
     pastorDeRed: "Jorge Macias",
     lideresDecelula: "Esgardo Trejo",
     timoteo: "Carlos",
-    address: "1609 N Thompson Dr",
-    lat: 43.12037444467443,
-    lng: -89.29781507698468,
+    zone: "Zona norte-este de Madison",
+    lat: 43.1,
+    lng: -89.3,
     dia: "Miercoles",
     hora: "7:00 pm",
   },
@@ -40,9 +40,9 @@ const cellsData = [
     pastorDeRed: "Jorge Mac¿as",
     lideresDecelula: "Jaime Olivos",
     timoteo: "N/A",
-    address: "4678 Hayes Rd, Madison, WI",
-    lat: 43.14281955087064,
-    lng: -89.30171499047583,
+    zone: "Zona norte-este de Madison",
+    lat: 43.1,
+    lng: -89.3,
     dia: "Lunes",
     hora: "8:00 am",
   },
@@ -52,9 +52,9 @@ const cellsData = [
     pastorDeRed: "Jorge Mac¿as",
     lideresDecelula: "Jose Rios",
     timoteo: "N/A",
-    address: "1922 Fordem Av",
-    lat: 43.09842901513742,
-    lng: -89.36432135979236,
+    zone: "Zona norte-este de Madison",
+    lat: 43.1,
+    lng: -89.4,
     dia: "Sabados",
     hora: "7:00 pm",
   },
@@ -98,7 +98,7 @@ function initMap() {
               <strong>${window.t("celulas.timoteo", "Timoteo")}:</strong> ${cell.timoteo}
             </div>
             <div class="popup-info">
-              <i class="fas fa-map-pin"></i> ${cell.address}
+              <i class="fas fa-map-pin"></i> ${cell.zone}
             </div>
           </div>
         `;
@@ -155,7 +155,7 @@ function renderListView() {
                   </div>
                   <div class="cell-address">
                     <i class="fas fa-map-pin"></i>
-                    <span>${cell.address}</span>
+                    <span>${cell.zone}</span>
                   </div>
                 </div>
               `,

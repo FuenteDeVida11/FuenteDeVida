@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.venv/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local or one-off tooling
+__pycache__/
+*.py[cod]
+python/
+prompts/
+package-lock.json
+
+# Capacitor / Android / iOS build output
+android/app/build/
+android/.gradle/
+ios/App/Pods/
+ios/App/build/
+.capacitor/
+dist/
+build/
+www/
+
+# Editor
+.vscode/

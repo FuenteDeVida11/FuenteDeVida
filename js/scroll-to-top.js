@@ -2,6 +2,7 @@
 (function () {
   // El botón se agrega al documento para compartirlo entre páginas.
   const button = document.createElement("button");
+  button.type = "button";
   button.className = "scroll-to-top";
   button.setAttribute("aria-label", "Subir a la parte superior de la página");
   button.setAttribute("title", "Subir");

@@ -18,6 +18,29 @@ function setupVideoFallback(videoSelector, posterSelector) {
   };
 
   const sources = Array.from(video.querySelectorAll("source"));
+  const mobileSource = sources[0];
+  const desktopSource = sources[1];
+  const narrowViewport = window.matchMedia
+    ? window.matchMedia("(max-width: 640px)")
+    : { matches: true };
+
+  if (mobileSource && desktopSource && !narrowViewport.matches) {
+    mobileSource.remove();
+  }
+  const motionPreference = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : { matches: false };
+
+  const applyMotionPreference = () => {
+    if (motionPreference.matches) {
+      video.pause();
+      video.removeAttribute("autoplay");
+      showPoster();
+    } else {
+      video.muted = true;
+      video.play().catch(showPoster);
+    }
+  };
 
   // Chromium bloquea algunos MP4 abiertos directamente desde file://.
   // En esa vista local, usa los mismos archivos publicados por el sitio.
@@ -36,8 +59,22 @@ function setupVideoFallback(videoSelector, posterSelector) {
     });
   });
 
-  video.addEventListener("canplay", showVideo);
+  video.addEventListener("canplay", () => {
+    if (motionPreference.matches) {
+      showPoster();
+    } else {
+      showVideo();
+    }
+  });
   video.addEventListener("error", showPoster);
+
+  if (typeof motionPreference.addEventListener === "function") {
+    motionPreference.addEventListener("change", applyMotionPreference);
+  } else if (typeof motionPreference.addListener === "function") {
+    motionPreference.addListener(applyMotionPreference);
+  }
+
+  applyMotionPreference();
 }
 
 setupVideoFallback(".hero-video", ".hero-poster");

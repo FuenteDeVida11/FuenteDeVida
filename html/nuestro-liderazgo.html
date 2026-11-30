@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com https://*.tile.openstreetmap.org; frame-src https://www.youtube.com; connect-src 'self' https://biblia-api.qhar.in https://cdn.jsdelivr.net https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.googletagmanager.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com https://*.tile.openstreetmap.org https://www.googletagmanager.com; frame-src https://www.youtube.com; connect-src 'self' https://biblia-api.qhar.in https://cdn.jsdelivr.net https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self';" />
 
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 
@@ -40,10 +40,10 @@
   <link rel="alternate" hreflang="es"
     href="https://fuentedevidawi.com/html/nuestro-liderazgo.html" />
   <link rel="alternate" hreflang="en"
-    href="https://fuentedevidawi.com/html/nuestro-liderazgo.html" />
+    href="https://fuentedevidawi.com/html/nuestro-liderazgo.html?lang=en" />
   <link rel="alternate" hreflang="x-default"
     href="https://fuentedevidawi.com/html/nuestro-liderazgo.html" />
-  <link rel="preload" as="image" href="../jpg/liderazgo-fdv.jpg" type="image/jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="../jpg/liderazgo-fdv.webp" type="image/webp" fetchpriority="high" />
   <script src="../js/translations.js"></script>
   <script src="../js/translations-nuestro-liderazgo.js"></script>
   <script src="../js/i18n.js"></script>
@@ -59,7 +59,7 @@
 
   <meta property="og:url" content="https://fuentedevidawi.com/html/nuestro-liderazgo.html" />
 
-  <meta property="og:image" content="https://fuentedevidawi.com/jpg/liderazgo-fdv.jpg" />
+  <meta property="og:image" content="https://fuentedevidawi.com/jpg/liderazgo-fdv.webp" />
 
   <meta property="og:description"
     content="Conoce a quienes guían la visión, servicio y ministerio de la iglesia Fuente de Vida." />
@@ -82,7 +82,7 @@
 
     <a href="../index.html" class="nav-brand" aria-label="Inicio - Fuente de Vida">
 
-      <img src="../jpg/logo-sin-fondo2.png" alt="Logo Fuente de Vida" width="48" height="48" />
+      <img decoding="async" src="../jpg/logo-sin-fondo2.png" alt="Logo Fuente de Vida" width="48" height="48" />
 
     </a>
 
@@ -104,7 +104,7 @@
 
     <div class="nav-actions">
 
-      <button class="menu-hamburguesa" id="menuBtn" aria-label="Abrir menú de navegación"
+      <button type="button" class="menu-hamburguesa" id="menuBtn" aria-label="Abrir menú de navegación"
         aria-expanded="false" aria-controls="menuOverlay">
         <span></span>
         <span></span>
@@ -156,7 +156,7 @@
   <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
 
   <div id="menuOverlay" class="menu-overlay" aria-hidden="true" role="dialog" aria-modal="true"
-    aria-label="Menú principal">
+    aria-label="Menú principal" inert>
 
     <div class="menu-overlay-backdrop" aria-hidden="true"></div>
 
@@ -164,11 +164,11 @@
 
       <a href="../index.html" class="menu-overlay-logo" aria-label="Inicio - Fuente de Vida">
 
-        <img src="../jpg/logo-sin-fondo2.png" alt="Logo Fuente de Vida" width="52" height="52" loading="lazy" />
+        <img decoding="async" src="../jpg/logo-sin-fondo2.png" alt="Logo Fuente de Vida" width="52" height="52" loading="lazy" />
 
       </a>
 
-      <button class="menu-overlay-close" id="menuCloseBtn" aria-label="Cerrar menú">
+      <button type="button" class="menu-overlay-close" id="menuCloseBtn" aria-label="Cerrar menú">
 
         <i class="fas fa-times" aria-hidden="true"></i>
 
@@ -288,7 +288,7 @@
 
   <main id="main">
   <header class="hero-header header-liderazgo"
-    style="background-image: url('../jpg/liderazgo-fdv.jpg'); background-size: cover; background-position: center 30%; background-attachment: fixed;">
+    style="background-image: url('../jpg/liderazgo-fdv.webp'); background-size: cover; background-position: center 30%; background-attachment: fixed;">
 
     <div class="hero-header-content">
 
@@ -316,7 +316,7 @@
 
     <div class="lider-grande">
 
-      <img src="../jpg/jacobo-carla.jpg" width="800" height="928" loading="lazy" alt="Pastor Jacobo Castillo y Carla Rosales"
+      <img decoding="async" src="../jpg/jacobo-carla.webp" width="800" height="928" loading="lazy" alt="Pastor Jacobo Castillo y Carla Rosales"
         data-i18n-alt="liderazgo-page.pastors.alt" />
 
       <div class="lider-grande-info">
@@ -353,7 +353,7 @@
 
     </div>
 
-  </section>
+
   <!-- ===== PASTORES DE RED ===== -->
   <section>
 
@@ -371,7 +371,7 @@
 
     <div class="lider-grande">
 
-      <img src="../jpg/luis-itzel.jpg" width="800" height="533" loading="lazy" alt="Líderes Red Verde"
+      <img decoding="async" src="../jpg/luis-itzel.webp" width="800" height="533" loading="lazy" alt="Líderes Red Verde"
         data-i18n-alt="liderazgo-page.green.alt" />
 
       <div class="lider-grande-info">
@@ -420,7 +420,7 @@
 
     <div class="lider-grande">
 
-      <img src="../jpg/omar-carmen.jpg" width="800" height="533" loading="lazy" alt="Líderes Red Morada"
+      <img decoding="async" src="../jpg/omar-carmen.webp" width="800" height="533" loading="lazy" alt="Líderes Red Morada"
         data-i18n-alt="liderazgo-page.purple.alt" />
 
       <div class="lider-grande-info">
@@ -463,7 +463,7 @@
 
     <div class="lider-grande">
 
-      <img src="../jpg/jorge-brenda.jpg" width="800" height="533" loading="lazy" alt="Líderes Red Rosa"
+      <img decoding="async" src="../jpg/jorge-brenda.webp" width="800" height="533" loading="lazy" alt="Líderes Red Rosa"
         data-i18n-alt="liderazgo-page.pink.alt" />
 
       <div class="lider-grande-info">
@@ -505,7 +505,7 @@
 
     <div class="lider-grande">
 
-      <img src="../jpg/omar-lety.jpg" width="800" height="1202" loading="lazy" alt="Líderes Red Azul"
+      <img decoding="async" src="../jpg/omar-lety.webp" width="800" height="1202" loading="lazy" alt="Líderes Red Azul"
         data-i18n-alt="liderazgo-page.blue.alt" />
 
       <div class="lider-grande-info">
@@ -548,7 +548,7 @@
 
     <div class="lider-grande">
 
-      <img src="../jpg/ricardo-noemi.jpg" width="800" height="533" loading="lazy" alt="Líderes Red Roja"
+      <img decoding="async" src="../jpg/ricardo-noemi.webp" width="800" height="533" loading="lazy" alt="Líderes Red Roja"
         data-i18n-alt="liderazgo-page.red.alt" />
 
       <div class="lider-grande-info">
@@ -591,7 +591,7 @@
 
     <div class="lider-grande">
 
-      <img src="../jpg/jenifer-alejandro.jpg" width="800" height="533" loading="lazy" alt="Red Guinda Jóvenes"
+      <img decoding="async" src="../jpg/jenifer-alejandro.webp" width="800" height="533" loading="lazy" alt="Red Guinda Jóvenes"
         data-i18n-alt="liderazgo-page.youth.alt" />
 
       <div class="lider-grande-info">
@@ -627,6 +627,8 @@
       </div>
 
     </div>
+
+  </section>
 
   </section>
   </main>
@@ -676,8 +678,6 @@
     </div>
 
   </footer>
-
-  </section>
 
   <script src="../js/scroll-to-top.js" defer></script>
 

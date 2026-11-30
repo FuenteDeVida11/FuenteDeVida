@@ -39,6 +39,7 @@ window.fdvAddTranslations("es", {
   "nav.openMenu": "Abrir menú de navegación",
   "nav.closeMenu": "Cerrar menú",
   "nav.mainMenu": "Menú principal",
+  "nav.primary": "Navegación principal",
 
   // --- Barras laterales ---
   "sidebar.follow": "SÍGUENOS",
@@ -131,6 +132,7 @@ window.fdvAddTranslations("es", {
   "visitas.cooldown":
     "Ya enviaste el formulario. Espera {seconds} segundos antes de intentar de nuevo.",
   "visitas.errRequired": "Por favor completa los campos obligatorios.",
+  "visitas.errTooLong": "Uno de los campos excede el límite permitido.",
   "visitas.errTime": "Selecciona la hora en la que asistirás.",
   "visitas.errEmail": "Ingresa un correo electrónico válido.",
   "visitas.errOffline":
@@ -186,6 +188,7 @@ window.fdvAddTranslations("es", {
   "biblia.placeholder": "Ej: Juan 3:16",
   "biblia.passageAria": "Pasaje bíblico",
   "biblia.search": "Buscar",
+  "biblia.searching": "Buscando...",
   "biblia.errInvalidRef":
     "No pude entender la referencia. Intenta algo como 'Juan 3 16' o 'Juan 3:16'.",
   "biblia.errTimeout":
@@ -214,6 +217,7 @@ window.fdvAddTranslations("en", {
   "nav.openMenu": "Open navigation menu",
   "nav.closeMenu": "Close menu",
   "nav.mainMenu": "Main menu",
+  "nav.primary": "Primary navigation",
 
   // --- Side bars ---
   "sidebar.follow": "FOLLOW US",
@@ -306,6 +310,7 @@ window.fdvAddTranslations("en", {
   "visitas.cooldown":
     "You already submitted the form. Please wait {seconds} seconds before trying again.",
   "visitas.errRequired": "Please fill in the required fields.",
+  "visitas.errTooLong": "One of the fields exceeds the allowed limit.",
   "visitas.errTime": "Please choose the service you’ll attend.",
   "visitas.errEmail": "Please enter a valid email address.",
   "visitas.errOffline":
@@ -361,6 +366,7 @@ window.fdvAddTranslations("en", {
   "biblia.placeholder": "e.g. John 3:16",
   "biblia.passageAria": "Bible passage",
   "biblia.search": "Search",
+  "biblia.searching": "Searching...",
   "biblia.errInvalidRef":
     "We couldn't understand that reference. Try something like 'John 3 16' or 'John 3:16'.",
   "biblia.errTimeout":

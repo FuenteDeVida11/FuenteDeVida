@@ -1,0 +1,33 @@
+name: HTML Validation
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-html:
+    name: Validate HTML5 (W3C/vnu)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Run repository security audit
+        run: node .github/scripts/security-audit.js
+
+      - name: Run HTML5 Validator
+        uses: Cyb3r-Jak3/html5validator-action@6f62a310ddc3c79a97ec2ba0f85253a5ea356688 # v7.2.0
+        with:
+          root: .
+          # Only *.html files are checked; CSS/SVG validation stays off to avoid
+          # unrelated noise from third-party stylesheets loaded via CDN.
+          # Directories that don't contain shippable site markup (future-proofed
+          # for a Capacitor/Android project or local tooling) are skipped.
+          blacklist: "node_modules android ios .capacitor dist build www .git .github"

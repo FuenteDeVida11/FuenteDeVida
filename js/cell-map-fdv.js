@@ -25,11 +25,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "4060 Village Green ",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.14129681577106,
+    lat: 43.1,
 
-    lng: -89.30438937883382,
+    lng: -89.3,
 
     dia: "Martes",
 
@@ -47,11 +47,11 @@ const cellsData = [
 
     timoteo: "Pedro Benavidez",
 
-    address: "457 Warbler Ln",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.13336265722114,
+    lat: 43.1,
 
-    lng: -89.35275816349119,
+    lng: -89.4,
 
     dia: "Miercoles",
 
@@ -69,11 +69,11 @@ const cellsData = [
 
     timoteo: "David",
 
-    address: "805 Redland Dr",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.10920405623755,
+    lat: 43.1,
 
-    lng: -89.30445410397063,
+    lng: -89.3,
 
     dia: "Sabado",
 
@@ -91,11 +91,11 @@ const cellsData = [
 
     timoteo: "Ines",
 
-    address: "5148 Anton Dr",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.0235795169129,
+    lat: 43.0,
 
-    lng: -89.47340337699086,
+    lng: -89.5,
 
     dia: "Sabado",
 
@@ -113,11 +113,11 @@ const cellsData = [
 
     timoteo: "Milton",
 
-    address: "200 S Division St",
+    zone: "Zona norte-oeste de Madison",
 
-    lat: 43.19049878206165,
+    lat: 43.2,
 
-    lng: -89.4465872481444,
+    lng: -89.4,
 
     dia: "Martes",
 
@@ -135,11 +135,11 @@ const cellsData = [
 
     timoteo: "Emiliano",
 
-    address: "1717 Onsgard Rd",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.12241488761593,
+    lat: 43.1,
 
-    lng: -89.32213441931297,
+    lng: -89.3,
 
     dia: "Miercoles",
 
@@ -157,11 +157,11 @@ const cellsData = [
 
     timoteo: "Ines",
 
-    address: "5148 Anton Dr",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.02354814265735,
+    lat: 43.0,
 
-    lng: -89.47343556349821,
+    lng: -89.5,
 
     dia: "Sabado",
 
@@ -179,11 +179,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "1244 Huxley St",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.11342795166993,
+    lat: 43.1,
 
-    lng: -89.35992753068616,
+    lng: -89.4,
 
     dia: "Martes",
 
@@ -201,11 +201,11 @@ const cellsData = [
 
     timoteo: "Carmen Pacehco",
 
-    address: "1100 Preserve BLVD",
+    zone: "Zona norte-oeste de Madison",
 
-    lat: 44.77864609702616,
+    lat: 44.8,
 
-    lng: -93.90179412807561,
+    lng: -93.9,
 
     dia: "Viernes",
 
@@ -223,11 +223,11 @@ const cellsData = [
 
     timoteo: "Yoselin Cid",
 
-    address: "229 Talon Sun Praire",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.17888071116095,
+    lat: 43.2,
 
-    lng: -89.22344004999565,
+    lng: -89.2,
 
     dia: "Lunes",
 
@@ -245,7 +245,7 @@ const cellsData = [
 
     timoteo: "Carol, Erik",
 
-    address: "Leopold Way Madison",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Lunes",
 
@@ -263,7 +263,7 @@ const cellsData = [
 
     timoteo: "Freddy",
 
-    address: "Darlington wi",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Sabado",
 
@@ -280,7 +280,7 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "7 Waunona Woods",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Viernes",
 
@@ -298,11 +298,11 @@ const cellsData = [
 
     timoteo: "Alicia/Dexi",
 
-    address: "4546 Thurston Ln",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.03165559214676,
+    lat: 43.0,
 
-    lng: -89.4559427751398,
+    lng: -89.5,
 
     dia: "Martes",
 
@@ -320,11 +320,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "2405 Chalet Gardens",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.028689729518284,
+    lat: 43.0,
 
-    lng: -89.46306619048313,
+    lng: -89.5,
 
     dia: "Viernes",
 
@@ -342,11 +342,11 @@ const cellsData = [
 
     timoteo: "Sofia Sanches",
 
-    address: "6823 Park Edge Madison",
+    zone: "Zona oeste de Madison",
 
-    lat: 43.05009633055052,
+    lat: 43.1,
 
-    lng: -89.49820707036066,
+    lng: -89.5,
 
     dia: "Viernes",
 
@@ -364,11 +364,11 @@ const cellsData = [
 
     timoteo: "Mario",
 
-    address: "2202 Post Roas Fitchburg",
+    zone: "Zona sur de Madison",
 
-    lat: 43.02723109013108,
+    lat: 43.0,
 
-    lng: -89.41738659233376,
+    lng: -89.4,
 
     dia: "Martes",
 
@@ -386,11 +386,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "1907 Eggum Rd Mount Horeb",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.00155866687463,
+    lat: 43.0,
 
-    lng: -89.71155674630592,
+    lng: -89.7,
 
     dia: "Lunes",
 
@@ -408,11 +408,11 @@ const cellsData = [
 
     timoteo: "Luiz Lopez",
 
-    address: "4910 Marvin Ave",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.03668611575562,
+    lat: 43.0,
 
-    lng: -89.46181993281105,
+    lng: -89.5,
 
     dia: "Viernes",
 
@@ -430,7 +430,7 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "2106 Red Trail Apt 7",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Sabado",
 
@@ -448,7 +448,7 @@ const cellsData = [
 
     timoteo: "Marcelino",
 
-    address: "Fish Hatcehry",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Lunes",
 
@@ -466,7 +466,7 @@ const cellsData = [
 
     timoteo: "Yaquelin Acuna",
 
-    address: "Comercial Ave",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Viernes",
 
@@ -484,7 +484,7 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "Sun Praire",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Sabado",
 
@@ -502,7 +502,7 @@ const cellsData = [
 
     timoteo: "Yaquelin Acuna",
 
-    address: "Fish Hatchery",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Sabado",
 
@@ -520,7 +520,7 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "Greenways Cross",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Jueves",
 
@@ -538,7 +538,7 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "West",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Viernes",
 
@@ -556,7 +556,7 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "West",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Martes",
 
@@ -574,7 +574,7 @@ const cellsData = [
 
     timoteo: "Daniel",
 
-    address: "Stougthon",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Jueves",
 
@@ -592,11 +592,11 @@ const cellsData = [
 
     timoteo: "Jorge Jr",
 
-    address: "1228 W South St",
+    zone: "Zona sur-este de Madison",
 
-    lat: 42.92763550627386,
+    lat: 42.9,
 
-    lng: -89.23788327451953,
+    lng: -89.2,
 
     dia: "Sabado",
 
@@ -614,11 +614,11 @@ const cellsData = [
 
     timoteo: "Carlos",
 
-    address: "1609 N Thompson Dr",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.12037444467443,
+    lat: 43.1,
 
-    lng: -89.29781507698468,
+    lng: -89.3,
 
     dia: "Miercoles",
 
@@ -636,11 +636,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "4678 Hayes Rd, Madison, WI",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.14281955087064,
+    lat: 43.1,
 
-    lng: -89.30171499047583,
+    lng: -89.3,
 
     dia: "Lunes",
 
@@ -658,11 +658,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "1922 Fordem Av",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.09842901513742,
+    lat: 43.1,
 
-    lng: -89.36432135979236,
+    lng: -89.4,
 
     dia: "Sabados",
 
@@ -680,11 +680,11 @@ const cellsData = [
 
     timoteo: "Raul",
 
-    address: "332 Oriole Ln",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.134157413069744,
+    lat: 43.1,
 
-    lng: -89.35230219232695,
+    lng: -89.4,
 
     dia: "Martes",
 
@@ -702,11 +702,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "1821 Browning Rd",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.131244323299875,
+    lat: 43.1,
 
-    lng: -89.36017139232715,
+    lng: -89.4,
 
     dia: "Sabado",
 
@@ -724,11 +724,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "5260 Brindisi Court",
+    zone: "Zona norte-oeste de Madison",
 
-    lat: 43.11266665203089,
+    lat: 43.1,
 
-    lng: -89.47057919047779,
+    lng: -89.5,
 
     dia: "Miercoles",
 
@@ -746,11 +746,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "5174 Anton Dr",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.01989125698009,
+    lat: 43.0,
 
-    lng: -89.47377909418475,
+    lng: -89.5,
 
     dia: "Viernes",
 
@@ -768,11 +768,11 @@ const cellsData = [
 
     timoteo: "Euler Montiel",
 
-    address: "6083 Viroqua Dr",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.01614531973508,
+    lat: 43.0,
 
-    lng: -89.45678910582708,
+    lng: -89.5,
 
     dia: "Martes",
 
@@ -790,7 +790,7 @@ const cellsData = [
 
     timoteo: "Gelson Duran",
 
-    address: "343 Island Dr 4",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Viernes, Sabado",
 
@@ -808,11 +808,11 @@ const cellsData = [
 
     timoteo: "Ana Soto",
 
-    address: "15 Kessel Court 34",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.04753700030561,
+    lat: 43.0,
 
-    lng: -89.47966625979561,
+    lng: -89.5,
 
     dia: "Jueves",
 
@@ -830,11 +830,11 @@ const cellsData = [
 
     timoteo: "Jorge",
 
-    address: "319 Island Dr Madison",
+    zone: "Zona oeste de Madison",
 
-    lat: 43.062721335429075,
+    lat: 43.1,
 
-    lng: -89.48537163095888,
+    lng: -89.5,
 
     dia: "Jueves",
 
@@ -852,11 +852,11 @@ const cellsData = [
 
     timoteo: "Reyna",
 
-    address: "4876 Brassica Rd Fitchburg",
+    zone: "Zona sur-este de Madison",
 
-    lat: 43.013330044321414,
+    lat: 43.0,
 
-    lng: -89.37270035979779,
+    lng: -89.4,
 
     dia: "Martes",
     hora: "7:00 pm",
@@ -873,11 +873,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "1719 Onsgard Rd",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.12247753496569,
+    lat: 43.1,
 
-    lng: -89.32190135979084,
+    lng: -89.3,
 
     dia: "Jueves",
 
@@ -895,11 +895,11 @@ const cellsData = [
 
     timoteo: "Christian Lopez",
 
-    address: "5226 Pacadilly",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.1013480792046,
+    lat: 43.1,
 
-    lng: -89.2905757904785,
+    lng: -89.3,
 
     dia: "Miercoles",
 
@@ -917,11 +917,11 @@ const cellsData = [
 
     timoteo: "Yuretzy castillo",
 
-    address: "4702 Dutch Mill",
+    zone: "Zona este de Madison",
 
-    lat: 43.05056559469954,
+    lat: 43.1,
 
-    lng: -89.3015575497344,
+    lng: -89.3,
 
     dia: "Martes",
 
@@ -939,11 +939,11 @@ const cellsData = [
 
     timoteo: "Heidy Alanis",
 
-    address: "200 Der Valley 7",
+    zone: "Zona sur de Madison",
 
-    lat: 43.034896071521146,
+    lat: 43.0,
 
-    lng: -89.38698395979642,
+    lng: -89.4,
 
     dia: "Jueves",
 
@@ -961,11 +961,11 @@ const cellsData = [
 
     timoteo: "Kenia Moran",
 
-    address: "2818 Curry Rd",
+    zone: "Zona sur de Madison",
 
-    lat: 43.03409807345884,
+    lat: 43.0,
 
-    lng: -89.42658680397547,
+    lng: -89.4,
 
     dia: "Martes",
 
@@ -983,11 +983,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "606 Mark Dr",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 42.989956528467964,
+    lat: 43.0,
 
-    lng: -89.54477276164985,
+    lng: -89.5,
 
     dia: "Miercoles",
 
@@ -1005,11 +1005,11 @@ const cellsData = [
 
     timoteo: "Monica Mora",
 
-    address: "2017 Danbury St",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.03224189034868,
+    lat: 43.0,
 
-    lng: -89.44652707699028,
+    lng: -89.4,
 
     dia: "Jueves",
 
@@ -1027,11 +1027,11 @@ const cellsData = [
 
     timoteo: "Anthony",
 
-    address: "603 Capital Dr",
+    zone: "Zona norte-oeste de Madison",
 
-    lat: 43.24477096779275,
+    lat: 43.2,
 
-    lng: -89.48643876163356,
+    lng: -89.5,
 
     dia: "Jueves",
 
@@ -1049,11 +1049,11 @@ const cellsData = [
 
     timoteo: "Jeison Velazquez",
 
-    address: "5152 Anton Dr",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.02275964467216,
+    lat: 43.0,
 
-    lng: -89.47266953651298,
+    lng: -89.5,
 
     dia: "Jueves",
 
@@ -1071,11 +1071,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "2841 Jackson St Stoughton",
+    zone: "Zona sur-este de Madison",
 
-    lat: 42.92437936465295,
+    lat: 42.9,
 
-    lng: -89.25854537699719,
+    lng: -89.3,
 
     dia: "Martes",
 
@@ -1093,11 +1093,11 @@ const cellsData = [
 
     timoteo: "Ruby",
 
-    address: "3939 lien road",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.12040502324124,
+    lat: 43.1,
 
-    lng: -89.3162783872511,
+    lng: -89.3,
 
     dia: "MIercoles",
 
@@ -1165,7 +1165,7 @@ function initMap() {
      
                   <div class="popup-info">
      
-                    <i class="fas fa-map-pin"></i> ${cell.address}
+                    <i class="fas fa-map-pin"></i> ${cell.zone}
      
                     </div>
      
@@ -1259,7 +1259,7 @@ function renderListView() {
         
                             <i class="fas fa-map-pin"></i>
         
-                            <span>${cell.address}</span>
+                            <span>${cell.zone}</span>
         
                             </div>
         

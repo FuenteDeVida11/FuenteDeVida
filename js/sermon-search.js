@@ -20,6 +20,42 @@ document.getElementById("search").addEventListener("input", function () {
     visibleCount === 0 && query.length > 0 ? "block" : "none";
 });
 
+// Carga las miniaturas al acercarse al área visible para evitar decenas de peticiones iniciales.
+function setupLazySermonThumbnails() {
+  const thumbnails = Array.from(
+    document.querySelectorAll(".sermon-thumbnail[data-background]"),
+  );
+
+  function loadThumbnail(thumbnail) {
+    const source = thumbnail.dataset.background;
+    if (!source) return;
+    thumbnail.style.backgroundImage = `url("${source}")`;
+    delete thumbnail.dataset.background;
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    thumbnails.forEach(loadThumbnail);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        loadThumbnail(entry.target);
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "300px 0px" },
+  );
+
+  thumbnails.forEach(function (thumbnail) {
+    observer.observe(thumbnail);
+  });
+}
+
+setupLazySermonThumbnails();
+
 // Etiquetas de idioma de cada sermón (Español / Bilingüe): se traducen; los títulos no.
 (function () {
   var LANG_KEYS = { español: "sermones.langEs", bilingüe: "sermones.langBi" };

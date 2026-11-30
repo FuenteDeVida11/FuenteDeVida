@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com https://*.tile.openstreetmap.org; media-src 'self' data:; frame-src https://www.youtube.com https://www.google.com; connect-src 'self' https://biblia-api.qhar.in https://cdn.jsdelivr.net https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.googletagmanager.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com https://*.tile.openstreetmap.org https://www.googletagmanager.com; media-src 'self' data:; frame-src https://www.youtube.com https://www.google.com; connect-src 'self' https://biblia-api.qhar.in https://cdn.jsdelivr.net https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -43,7 +43,7 @@
       defer
     ></script>
 
-    <link rel="preload" as="image" href="jpg/templo.JPG" type="image/jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="jpg/templo.webp" type="image/webp" fetchpriority="high" />
     <!-- Idioma ES/EN: se carga síncrono en el head para evitar parpadeo -->
     <script src="js/translations.js"></script>
     <script src="js/i18n.js"></script>
@@ -64,7 +64,7 @@
     <link rel="canonical" href="https://fuentedevidawi.com/" />
 
     <link rel="alternate" hreflang="es" href="https://fuentedevidawi.com/" />
-    <link rel="alternate" hreflang="en" href="https://fuentedevidawi.com/" />
+    <link rel="alternate" hreflang="en" href="https://fuentedevidawi.com/?lang=en" />
     <link rel="alternate" hreflang="x-default" href="https://fuentedevidawi.com/" />
 
     <meta property="og:locale" content="es_ES" />
@@ -113,7 +113,7 @@
   <!-- ===== NAVEGACIÓN ===== -->
   <nav>
     <a href="index.html" class="nav-brand" aria-label="Inicio - Fuente de Vida">
-      <img src="jpg/logo-sin-fondo2.png" alt="Logo Fuente de Vida" width="48" height="48" />
+      <img decoding="async" src="jpg/logo-sin-fondo2.png" alt="Logo Fuente de Vida" width="48" height="48" />
     </a>
 
     <ul class="nav-links-horizontal">
@@ -133,7 +133,7 @@
     </ul>
 
     <div class="nav-actions">
-      <button
+      <button type="button"
         class="menu-hamburguesa"
         id="menuBtn"
         aria-label="Abrir menú de navegación"
@@ -150,22 +150,21 @@
   <!-- ===== MENÚ OVERLAY DESPLEGABLE ===== -->
   <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
 
-  <div
-    id="menuOverlay"
+  <div id="menuOverlay"
     class="menu-overlay"
     aria-hidden="true"
     role="dialog"
     aria-modal="true"
     aria-label="Menú principal"
-  >
+   inert>
     <div class="menu-overlay-backdrop" aria-hidden="true"></div>
 
     <div class="menu-overlay-header">
       <a href="index.html" class="menu-overlay-logo" aria-label="Inicio - Fuente de Vida">
-        <img src="jpg/logo-sin-fondo2.png" alt="Logo Fuente de Vida" width="52" height="52" loading="lazy" />
+        <img decoding="async" src="jpg/logo-sin-fondo2.png" alt="Logo Fuente de Vida" width="52" height="52" loading="lazy" />
       </a>
 
-      <button class="menu-overlay-close" id="menuCloseBtn" aria-label="Cerrar menú">
+      <button type="button" class="menu-overlay-close" id="menuCloseBtn" aria-label="Cerrar menú">
         <i class="fas fa-times" aria-hidden="true"></i>
       </button>
     </div>
@@ -279,15 +278,18 @@
   <!-- ===== HEADER / HERO PRINCIPAL ===== -->
 
     <main id="main">
+      <h1 class="sr-only" data-i18n="meta.index.title">
+        Fuente de Vida | Iglesia Cristiana en Madison, WI
+      </h1>
     <header class="hero-header" aria-label="Portada">
 
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="jpg/templo.JPG" aria-hidden="true" tabindex="-1">
+      <video class="hero-video" muted loop playsinline preload="metadata" poster="jpg/templo.webp" aria-hidden="true" tabindex="-1">
 
         <source src="mp4/index.mp4" type="video/mp4" />
 
       </video>
 
-      <img class="hero-poster" src="jpg/templo.JPG" alt="" aria-hidden="true" width="1920" height="1276" loading="lazy" />
+      <img decoding="async" class="hero-poster" src="jpg/templo.webp" alt="" aria-hidden="true" width="1920" height="1276" fetchpriority="high" />
 
       <div class="hero-overlay" aria-hidden="true"></div>
 
@@ -317,52 +319,52 @@
 
               <label for="nombre"><span data-i18n="visitas.name">Nombre</span> <span class="req">*</span></label>
 
-                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" data-i18n-placeholder="visitas.namePh" required />
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" data-i18n-placeholder="visitas.namePh" autocomplete="name" maxlength="120" required />
 
             </div>
 
-            <div class="form-group form-group--full">
+            <fieldset class="form-group form-group--full horario-fieldset">
 
-              <label><span data-i18n="visitas.time">Hora en la que asistirás</span> <span class="req">*</span></label>
+              <legend><span data-i18n="visitas.time">Hora en la que asistirás</span> <span class="req">*</span></legend>
 
               <div class="horario-opciones">
 
-                <label for="horario-manana" class="horario-opcion">
+                <label class="horario-opcion">
 
                   <input type="radio" id="horario-manana" name="horario" value="Mañana 12:00 pm (Bilingüe)" required />
-                  <div>
+                  <span class="horario-info">
 
                     <span data-i18n="visitas.morning">Mañana</span>
 
                     <small data-i18n="visitas.morningTime">12:00 pm (Bilingüe)</small>
 
-                  </div>
+                  </span>
 
                 </label>
 
-                <label for="horario-tarde" class="horario-opcion">
+                <label class="horario-opcion">
 
                   <input type="radio" id="horario-tarde" name="horario" value="Tarde 5:30 pm (Español)" required />
 
-                  <div>
+                  <span class="horario-info">
 
                     <span data-i18n="visitas.evening">Tarde</span>
 
                     <small data-i18n="visitas.eveningTime">5:30 pm (Español)</small>
 
-                  </div>
+                  </span>
 
                 </label>
 
               </div>
 
-            </div>
+            </fieldset>
 
             <div class="form-group">
 
               <label for="invitado"><span data-i18n="visitas.invitedBy">¿Quién lo/la invitó?</span> <span class="req">*</span></label>
 
-                            <input type="text" id="invitado" name="invitado" placeholder="Nombre de la persona que te invitó" data-i18n-placeholder="visitas.invitedByPh" required />
+                            <input type="text" id="invitado" name="invitado" placeholder="Nombre de la persona que te invitó" data-i18n-placeholder="visitas.invitedByPh" maxlength="120" required />
 
             </div>
 
@@ -370,7 +372,7 @@
 
               <label for="email"><span data-i18n="visitas.email">Correo Electrónico</span> <span class="req">*</span></label>
 
-                            <input type="email" id="email" name="email" placeholder="tu@correo.com" data-i18n-placeholder="visitas.emailPh" required />
+                            <input type="email" id="email" name="email" placeholder="tu@correo.com" data-i18n-placeholder="visitas.emailPh" autocomplete="email" maxlength="254" required />
 
             </div>
 
@@ -378,7 +380,7 @@
 
               <label for="telefono"><span data-i18n="visitas.phone">Teléfono</span></label>
 
-              <input type="tel" id="telefono" name="telefono" placeholder="+1 (608) 123-4567" />
+              <input type="tel" id="telefono" name="telefono" placeholder="+1 (608) 123-4567" autocomplete="tel" maxlength="40" />
 
             </div>
 
@@ -401,7 +403,14 @@
 
             </div>
 
-            <div id="statusMessage" class="form-message form-group--full" style="display: none;"></div>
+            <div
+              id="statusMessage"
+              class="form-message form-group--full"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              style="display: none;"
+            ></div>
 
           </form>
 
@@ -509,8 +518,8 @@
 
         <div class="lider-card">
 
-          <img
-            src="jpg/jacobo-carla.jpg"
+          <img decoding="async"
+            src="jpg/jacobo-carla.webp"
             width="800"
             height="928"
             loading="lazy"
@@ -708,11 +717,11 @@
 
         />
 
-        <button id="bible-search-btn" class="btn btn-primary bible-btn" data-i18n="biblia.search">Buscar</button>
+        <button type="button" id="bible-search-btn" class="btn btn-primary bible-btn" data-i18n="biblia.search">Buscar</button>
 
       </div>
 
-      <div class="bible-container">
+      <div class="bible-container" aria-live="polite" aria-atomic="true" aria-busy="false">
         <!-- El resultado se inyecta aquí vía JavaScript -->
       </div>
     </section>

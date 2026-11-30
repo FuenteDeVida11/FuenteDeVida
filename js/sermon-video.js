@@ -37,7 +37,8 @@ function getYouTubeEmbedURL(url) {
 }
 
 const embedURL = getYouTubeEmbedURL(youtubeURL);
+const sermonIframe = document.getElementById("sermon-iframe");
 
-if (embedURL) {
-  document.getElementById("sermon-iframe").src = embedURL;
+if (embedURL && sermonIframe) {
+  sermonIframe.src = embedURL;
 }

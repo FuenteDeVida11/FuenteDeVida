@@ -21,9 +21,35 @@
   // Cooldown anti-spam: evita reenvíos en menos de 30s (dura solo la sesión)
   var FORM_COOLDOWN_MS = 30000;
   var FORM_COOLDOWN_KEY = "fdv_registro_last_submit";
+  var MAX_LENGTHS = {
+    nombre: 120,
+    invitado: 120,
+    email: 254,
+    telefono: 40,
+  };
 
   var form = document.getElementById("registroForm");
   if (!form) return;
+
+  function readCooldown() {
+    try {
+      return Number(sessionStorage.getItem(FORM_COOLDOWN_KEY) || 0);
+    } catch (err) {
+      return 0;
+    }
+  }
+
+  function writeCooldown() {
+    try {
+      sessionStorage.setItem(FORM_COOLDOWN_KEY, String(Date.now()));
+    } catch (err) {
+      console.warn("No se pudo guardar el cooldown del formulario.", err);
+    }
+  }
+
+  function validLength(value, field) {
+    return value.length <= MAX_LENGTHS[field];
+  }
 
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -35,6 +61,7 @@
     function mostrarError(msg, restaurarBoton) {
       statusDiv.textContent = msg;
       statusDiv.className = "form-message form-message--error";
+      statusDiv.setAttribute("role", "alert");
       statusDiv.style.display = "block";
       if (restaurarBoton) {
         botonEnvio.disabled = false;
@@ -47,7 +74,7 @@
     if (honeypot && honeypot.value.trim() !== "") return;
 
     // Cooldown
-    var lastSubmit = Number(sessionStorage.getItem(FORM_COOLDOWN_KEY) || 0);
+    var lastSubmit = readCooldown();
     var now = Date.now();
     if (lastSubmit && now - lastSubmit < FORM_COOLDOWN_MS) {
       var segundos = Math.ceil((FORM_COOLDOWN_MS - (now - lastSubmit)) / 1000);
@@ -64,7 +91,10 @@
 
     botonEnvio.disabled = true;
     botonEnvio.textContent = tr("visitas.sending", "Enviando...");
-    statusDiv.style.display = "none";
+    statusDiv.textContent = tr("visitas.sending", "Enviando...");
+    statusDiv.className = "form-message";
+    statusDiv.setAttribute("role", "status");
+    statusDiv.style.display = "block";
 
     var nombre = document.getElementById("nombre").value.trim();
     var horarioElem = document.querySelector('input[name="horario"]:checked');
@@ -86,6 +116,22 @@
     if (!horarioElem) {
       mostrarError(
         tr("visitas.errTime", "Selecciona la hora en la que asistirás."),
+        true,
+      );
+      return;
+    }
+
+    if (
+      !validLength(nombre, "nombre") ||
+      !validLength(invitado, "invitado") ||
+      !validLength(email, "email") ||
+      !validLength(telefono, "telefono")
+    ) {
+      mostrarError(
+        tr(
+          "visitas.errTooLong",
+          "Uno de los campos excede el límite permitido.",
+        ),
         true,
       );
       return;
@@ -126,13 +172,14 @@
         idioma: idioma === "en" ? "English" : "Español",
       });
 
-      sessionStorage.setItem(FORM_COOLDOWN_KEY, String(Date.now()));
+      writeCooldown();
 
       statusDiv.textContent = tr(
         "visitas.success",
         "¡Registro enviado correctamente! Te esperamos.",
       );
       statusDiv.className = "form-message form-message--success";
+      statusDiv.setAttribute("role", "status");
       statusDiv.style.display = "block";
       form.reset();
 
@@ -148,43 +195,9 @@
         "visitas.error",
         "Error al enviar. Intenta de nuevo o contáctanos directamente.",
       );
-      var errMsg =
-        error && (error.text || error.message)
-          ? error.text || error.message
-          : "";
-      var isNonBrowser =
-        /non-browser/i.test(errMsg) || (error && error.status === 403);
-
       statusDiv.className = "form-message form-message--error";
-      statusDiv.textContent = "";
-
-      if (isNonBrowser) {
-        // Se construye con DOM (sin innerHTML) para evitar inyección
-        statusDiv.appendChild(
-          document.createTextNode(
-            friendly + " " + tr("visitas.errBlocked", ""),
-          ),
-        );
-        statusDiv.appendChild(document.createElement("br"));
-        var a = document.createElement("a");
-        a.href = "https://dashboard.emailjs.com/admin/account/security";
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = tr(
-          "visitas.openSecurity",
-          "Abrir configuración de seguridad en EmailJS",
-        );
-        statusDiv.appendChild(a);
-        statusDiv.appendChild(document.createElement("br"));
-        statusDiv.appendChild(
-          document.createTextNode(tr("visitas.orHost", "")),
-        );
-      } else {
-        var detail = errMsg ? " (" + errMsg + ")" : "";
-        var statusInfo =
-          error && error.status ? " [status:" + error.status + "]" : "";
-        statusDiv.textContent = friendly + detail + statusInfo;
-      }
+      statusDiv.setAttribute("role", "alert");
+      statusDiv.textContent = friendly;
 
       statusDiv.style.display = "block";
       botonEnvio.disabled = false;

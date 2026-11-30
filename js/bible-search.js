@@ -266,6 +266,8 @@ const LIBROS_EN_SLUGS = [
   "revelation",
 ];
 
+let bibleSearchActive = false;
+
 // Normaliza las referencias para aceptar nombres de libros con o sin acentos.
 function normalizarTexto(str) {
   // Quita acentos para aceptar "Génesis", "Éxodo", etc.
@@ -459,6 +461,8 @@ async function buscarEnIngles(ref, inputTexto) {
 
 // Valida la referencia, selecciona la API y presenta el resultado o el error.
 async function loadBibleVerse() {
+  if (bibleSearchActive) return;
+
   const versionSelect = document.getElementById("bible-version").value;
 
   const inputTexto = document.getElementById("bible-passage").value;
@@ -479,6 +483,18 @@ async function loadBibleVerse() {
 
     return;
   }
+
+  const searchButton = document.getElementById("bible-search-btn");
+  const container = document.querySelector(".bible-container");
+  bibleSearchActive = true;
+  container.setAttribute("aria-busy", "true");
+  container.replaceChildren();
+  const loading = document.createElement("p");
+  loading.className = "bible-loading";
+  loading.textContent = window.t("biblia.searching", "Buscando...");
+  container.appendChild(loading);
+  searchButton.disabled = true;
+  searchButton.textContent = window.t("biblia.searching", "Buscando...");
 
   try {
     const resultado = esEspanol
@@ -501,6 +517,11 @@ async function loadBibleVerse() {
           );
 
     mostrarErrorBiblia(mensaje);
+  } finally {
+    bibleSearchActive = false;
+    container.setAttribute("aria-busy", "false");
+    searchButton.disabled = false;
+    searchButton.textContent = window.t("biblia.search", "Buscar");
   }
 }
 // Construye el resultado con textContent (no innerHTML) para no ejecutar HTML/scripts si la API devuelve contenido malicioso

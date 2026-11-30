@@ -26,11 +26,11 @@ const cellsData = [
 
     timoteo: "Raul",
 
-    address: "332 Oriole Ln",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.134157413069744,
+    lat: 43.1,
 
-    lng: -89.35230219232695,
+    lng: -89.4,
 
     dia: "Martes",
 
@@ -48,11 +48,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "1821 Browning Rd",
+    zone: "Zona norte-este de Madison",
 
-    lat: 43.131244323299875,
+    lat: 43.1,
 
-    lng: -89.36017139232715,
+    lng: -89.4,
 
     dia: "Sabado",
 
@@ -70,11 +70,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "5260 Brindisi Court",
+    zone: "Zona norte-oeste de Madison",
 
-    lat: 43.11266665203089,
+    lat: 43.1,
 
-    lng: -89.47057919047779,
+    lng: -89.5,
 
     dia: "Miercoles",
 
@@ -92,11 +92,11 @@ const cellsData = [
 
     timoteo: "N/A",
 
-    address: "5174 Anton Dr",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.01989125698009,
+    lat: 43.0,
 
-    lng: -89.47377909418475,
+    lng: -89.5,
 
     dia: "Viernes",
 
@@ -114,11 +114,11 @@ const cellsData = [
 
     timoteo: "Euler Montiel",
 
-    address: "6083 Viroqua Dr",
+    zone: "Zona sur-oeste de Madison",
 
-    lat: 43.01614531973508,
+    lat: 43.0,
 
-    lng: -89.45678910582708,
+    lng: -89.5,
 
     dia: "Martes",
 
@@ -136,7 +136,7 @@ const cellsData = [
 
     timoteo: "Gelson Duran",
 
-    address: "343 Island Dr 4",
+    zone: "Zona de Madison y alrededores",
 
     dia: "Viernes, Sabado",
 
@@ -205,7 +205,7 @@ function initMap() {
         
                 <div class="popup-info">
         
-                  <i class="fas fa-map-pin"></i> ${cell.address}
+                  <i class="fas fa-map-pin"></i> ${cell.zone}
         
                   </div>
         
@@ -295,7 +295,7 @@ function renderListView() {
         
                       <i class="fas fa-map-pin"></i>
         
-                      <span>${cell.address}</span>
+                      <span>${cell.zone}</span>
         
                       </div>
         

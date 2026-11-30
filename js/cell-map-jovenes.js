@@ -16,9 +16,9 @@ const cellsData = [
     pastorDeRed: "Jennifer Alejandro",
     lideresDecelula: "Joana Basilio",
     timoteo: "Monica Mora",
-    address: "2017 Danbury St",
-    lat: 43.03224189034868,
-    lng: -89.44652707699028,
+    zone: "Zona sur-oeste de Madison",
+    lat: 43.0,
+    lng: -89.4,
     dia: "Jueves",
     hora: "7:30 pm",
   },
@@ -28,9 +28,9 @@ const cellsData = [
     pastorDeRed: "Jennifer Alejandro",
     lideresDecelula: "Jacobo Castillo",
     timoteo: "Anthony",
-    address: "603 Capital Dr",
-    lat: 43.24477096779275,
-    lng: -89.48643876163356,
+    zone: "Zona norte-oeste de Madison",
+    lat: 43.2,
+    lng: -89.5,
     dia: "Jueves",
     hora: "7:00 pm",
   },
@@ -40,9 +40,9 @@ const cellsData = [
     pastorDeRed: "Jennifer Alejandro",
     lideresDecelula: "Waldemar",
     timoteo: "Jeison Velazquez",
-    address: "5152 Anton Dr",
-    lat: 43.02275964467216,
-    lng: -89.47266953651298,
+    zone: "Zona sur-oeste de Madison",
+    lat: 43.0,
+    lng: -89.5,
     dia: "Jueves",
     hora: "7:00 am",
   },
@@ -52,9 +52,9 @@ const cellsData = [
     pastorDeRed: "Jennifer Alejandro",
     lideresDecelula: "Jaqueline Robles",
     timoteo: "N/A",
-    address: "2841 Jackson St Stoughton",
-    lat: 42.92437936465295,
-    lng: -89.25854537699719,
+    zone: "Zona sur-este de Madison",
+    lat: 42.9,
+    lng: -89.3,
     dia: "Martes",
     hora: "6:30 pm",
   },
@@ -64,9 +64,9 @@ const cellsData = [
     pastorDeRed: "Jennifer Alejandro",
     lideresDecelula: "Jose R, Jose V, Jenny",
     timoteo: "Ruby",
-    address: "3939 lien road",
-    lat: 43.12040502324124,
-    lng: -89.3162783872511,
+    zone: "Zona norte-este de Madison",
+    lat: 43.1,
+    lng: -89.3,
     dia: "MIercoles",
     hora: "7:00 pm",
   },
@@ -110,7 +110,7 @@ function initMap() {
               <strong>${window.t("celulas.timoteo", "Timoteo")}:</strong> ${cell.timoteo}
             </div>
             <div class="popup-info">
-              <i class="fas fa-map-pin"></i> ${cell.address}
+              <i class="fas fa-map-pin"></i> ${cell.zone}
             </div>
           </div>
         `;
@@ -167,7 +167,7 @@ function renderListView() {
                   </div>
                   <div class="cell-address">
                     <i class="fas fa-map-pin"></i>
-                    <span>${cell.address}</span>
+                    <span>${cell.zone}</span>
                   </div>
                 </div>
               `,

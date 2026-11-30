@@ -6,7 +6,7 @@
 
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com https://*.tile.openstreetmap.org; frame-src https://www.youtube.com; connect-src 'self' https://biblia-api.qhar.in https://cdn.jsdelivr.net https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+      content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.googletagmanager.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com https://*.tile.openstreetmap.org https://www.googletagmanager.com; frame-src https://www.youtube.com; connect-src 'self' https://biblia-api.qhar.in https://cdn.jsdelivr.net https://api.emailjs.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
 
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -116,7 +116,7 @@
     <link
       rel="alternate"
       hreflang="en"
-      href="https://fuentedevidawi.com/html/celulas-azul.html"
+      href="https://fuentedevidawi.com/html/celulas-azul.html?lang=en"
     />
     <link
       rel="alternate"
@@ -143,7 +143,7 @@
         class="nav-brand"
         aria-label="Inicio - Fuente de Vida"
       >
-        <img
+        <img decoding="async"
           src="../jpg/logo-sin-fondo2.png"
           alt="Logo Fuente de Vida"
           width="48"
@@ -171,7 +171,7 @@
       </ul>
 
       <div class="nav-actions">
-        <button
+        <button type="button"
           class="menu-hamburguesa"
           id="menuBtn"
           aria-label="Abrir menú de navegación"
@@ -240,14 +240,13 @@
 
     <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
 
-    <div
-      id="menuOverlay"
+    <div id="menuOverlay"
       class="menu-overlay"
       aria-hidden="true"
       role="dialog"
       aria-modal="true"
       aria-label="Menú principal"
-    >
+     inert>
       <div class="menu-overlay-backdrop" aria-hidden="true"></div>
 
       <div class="menu-overlay-header">
@@ -256,7 +255,7 @@
           class="menu-overlay-logo"
           aria-label="Inicio - Fuente de Vida"
         >
-          <img
+          <img decoding="async"
             src="../jpg/logo-sin-fondo2.png"
             alt="Logo Fuente de Vida"
             width="52"
@@ -265,7 +264,7 @@
           />
         </a>
 
-        <button
+        <button type="button"
           class="menu-overlay-close"
           id="menuCloseBtn"
           aria-label="Cerrar menú"
@@ -417,6 +416,9 @@
     <script src="../js/menu-overlay.js" defer></script>
     <script src="../js/icons.js" defer></script>
     <main id="main">
+      <h1 class="sr-only" data-i18n="meta.celulas-azul.title">
+        Células Azul | Fuente de Vida
+      </h1>
     <!-- ===== CÉLULAS SECTION ===== -->
     <section class="celulas-section">
       <div class="container">
@@ -432,7 +434,7 @@
 
         <!-- Toggle Buttons -->
         <div class="toggle-buttons">
-          <button
+          <button type="button"
             class="toggle-btn active"
             id="mapToggle"
             data-view="map"
@@ -441,7 +443,7 @@
             <i class="fas fa-map-marker-alt" style="margin-right: 8px"></i>Mapa
           </button>
 
-          <button
+          <button type="button"
             class="toggle-btn"
             id="listToggle"
             data-view="list"

@@ -26,6 +26,9 @@ function setupVideoFallback(videoSelector, posterSelector) {
 
   if (mobileSource && desktopSource && !narrowViewport.matches) {
     mobileSource.remove();
+    sources.shift();
+    // El navegador ya pudo haber elegido el video móvil antes de este script.
+    video.load();
   }
   const motionPreference = window.matchMedia
     ? window.matchMedia("(prefers-reduced-motion: reduce)")

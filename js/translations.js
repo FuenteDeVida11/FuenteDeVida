@@ -69,7 +69,7 @@ window.fdvAddTranslations("es", {
 
   // --- Pie de página y botones flotantes ---
   "footer.copyright":
-    "2026 Iglesia Apostólica de la Fe en Cristo Jesús – Madison, WI",
+    "2026 Iglesia Apost?lica Fuente de Vida – Madison, WI",
   "footer.phone": "Llámanos por teléfono",
   "footer.whatsapp": "Escríbenos por WhatsApp",
   "footer.email": "Envíanos un correo electrónico",
@@ -247,7 +247,7 @@ window.fdvAddTranslations("en", {
 
   // --- Footer and floating buttons ---
   "footer.copyright":
-    "2026 Apostolic Church of the Faith in Christ Jesus – Madison, WI",
+    "2026 Fuente de Vida Apostolic Church – Madison, WI",
   "footer.phone": "Call us",
   "footer.whatsapp": "Message us on WhatsApp",
   "footer.email": "Send us an email",

@@ -163,6 +163,11 @@
     ["#discoverBtn", "aria", "sidebar.discoverAria"],
     [".hero-header", "aria", "hero.aria"],
     ['.menu-overlay a[href$="#visitar"]', "text", "menu.registro"],
+    [
+      '.menu-overlay a[href$="planifica-tu-visita.html"]',
+      "text",
+      "menu.planVisit",
+    ],
     ['.menu-overlay a[href$="#horarios"]', "text", "menu.schedule"],
     ['.menu-overlay a[href$="#ubicacion"]', "text", "menu.location"],
     ['.menu-overlay a[href$="#liderazgo"]', "text", "menu.leadership"],

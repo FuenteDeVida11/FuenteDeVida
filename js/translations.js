@@ -54,6 +54,7 @@ window.fdvAddTranslations("es", {
   "menu.about": "Nosotros",
   "menu.resources": "Recursos",
   "menu.connect": "Conecta",
+  "menu.planVisit": "Planifica tu Visita",
   "menu.registro": "Registro de Visitas",
   "menu.schedule": "Horarios",
   "menu.location": "Ubicación",
@@ -68,8 +69,7 @@ window.fdvAddTranslations("es", {
   "menu.social": "Redes Sociales",
 
   // --- Pie de página y botones flotantes ---
-  "footer.copyright":
-    "2026 Iglesia Apost?lica Fuente de Vida – Madison, WI",
+  "footer.copyright": "2026 Iglesia Apostólica Fuente de Vida – Madison, WI",
   "footer.phone": "Llámanos por teléfono",
   "footer.whatsapp": "Escríbenos por WhatsApp",
   "footer.email": "Envíanos un correo electrónico",
@@ -82,6 +82,11 @@ window.fdvAddTranslations("es", {
     "Las puertas están abiertas para ti y tu familia. Ven tal como eres y vive una experiencia con Dios.",
   "cta.history": "Nuestra Historia",
   "cta.beliefs": "Nuestras Creencias",
+
+  "home.visitPlan.title": "Tu lugar es con nosotros",
+  "home.visitPlan.text":
+    "Conoce los horarios, la ubicación y todo lo que necesitas para tu primera visita.",
+  "home.visitPlan.btn": "Planifica tu visita",
 
   // --- Formatos de fecha ---
   "date.month.1": "Enero",
@@ -128,6 +133,8 @@ window.fdvAddTranslations("es", {
   "visitas.submit": "Registrarme",
   "visitas.confidential":
     "Tus datos serán tratados con confidencialidad y solo se utilizarán para mejorar tu experiencia en nuestra iglesia.",
+  "visitas.reassurance":
+    "Tu registro es únicamente para tu visita. No recibirás publicidad ni mensajes no solicitados.",
   "visitas.sending": "Enviando...",
   "visitas.cooldown":
     "Ya enviaste el formulario. Espera {seconds} segundos antes de intentar de nuevo.",
@@ -232,6 +239,7 @@ window.fdvAddTranslations("en", {
   "menu.about": "About Us",
   "menu.resources": "Resources",
   "menu.connect": "Connect",
+  "menu.planVisit": "Plan Your Visit",
   "menu.registro": "Visitor Registration",
   "menu.schedule": "Service Times",
   "menu.location": "Location",
@@ -246,8 +254,7 @@ window.fdvAddTranslations("en", {
   "menu.social": "Social Media",
 
   // --- Footer and floating buttons ---
-  "footer.copyright":
-    "2026 Fuente de Vida Apostolic Church – Madison, WI",
+  "footer.copyright": "2026 Fuente de Vida Apostolic Church – Madison, WI",
   "footer.phone": "Call us",
   "footer.whatsapp": "Message us on WhatsApp",
   "footer.email": "Send us an email",
@@ -260,6 +267,11 @@ window.fdvAddTranslations("en", {
     "The doors are open to you and your family. Come as you are and experience God with us.",
   "cta.history": "Our Story",
   "cta.beliefs": "What We Believe",
+
+  "home.visitPlan.title": "There Is a Place for You Here",
+  "home.visitPlan.text":
+    "Find service times, directions and everything you need for your first visit.",
+  "home.visitPlan.btn": "Plan your visit",
 
   // --- Date formats ---
   "date.month.1": "January",
@@ -306,6 +318,8 @@ window.fdvAddTranslations("en", {
   "visitas.submit": "Sign Me Up",
   "visitas.confidential":
     "Your information will be kept confidential and used only to improve your experience at our church.",
+  "visitas.reassurance":
+    "Your registration is only for your visit. You will not receive advertising or unsolicited messages.",
   "visitas.sending": "Sending...",
   "visitas.cooldown":
     "You already submitted the form. Please wait {seconds} seconds before trying again.",

@@ -9,7 +9,7 @@ window.fdvAddTranslations("es", {
 
   "creencias.title": "Fundamentos de Fe",
   "creencias.intro":
-    "Somos parte de la Iglesia Apost?lica Fuente de Vida. Nuestras creencias están basadas en la Biblia y en los principios del movimiento apostólico pentecostal.",
+    "Somos parte de la Iglesia Apostólica Fuente de Vida. Nuestras creencias están basadas en la Biblia y en los principios del movimiento apostólico pentecostal.",
   "creencias.lead":
     "Vivimos en tiempos cambiantes, pero estamos enraizados en verdades eternas: las enseñanzas de la Sagrada Escritura. Aquí en Fuente De Vida nos guiamos por ciertas creencias fundamentales y valores que nos moldean.",
 

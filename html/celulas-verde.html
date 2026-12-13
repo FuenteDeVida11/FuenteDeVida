@@ -62,10 +62,6 @@
     <script src="../js/i18n.js"></script>
     <!-- Google tag (gtag.js) -->
     <script src="../js/analytics.js" defer></script>
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-71PNQ7G8RJ"
-    ></script>
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
@@ -118,7 +114,8 @@
         class="nav-brand"
         aria-label="Inicio - Fuente de Vida"
       >
-        <img decoding="async"
+        <img
+          decoding="async"
           src="../jpg/logo-sin-fondo2.png"
           alt="Logo Fuente de Vida"
           width="48"
@@ -140,7 +137,8 @@
         </li>
       </ul>
       <div class="nav-actions">
-        <button type="button"
+        <button
+          type="button"
           class="menu-hamburguesa"
           id="menuBtn"
           aria-label="Abrir menú de navegación"
@@ -197,13 +195,15 @@
 
     <!-- ===== MENÚ OVERLAY DESPLEGABLE ===== -->
     <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
-    <div id="menuOverlay"
+    <div
+      id="menuOverlay"
       class="menu-overlay"
       aria-hidden="true"
       role="dialog"
       aria-modal="true"
       aria-label="Menú principal"
-     inert>
+      inert
+    >
       <div class="menu-overlay-backdrop" aria-hidden="true"></div>
       <div class="menu-overlay-header">
         <a
@@ -211,7 +211,8 @@
           class="menu-overlay-logo"
           aria-label="Inicio - Fuente de Vida"
         >
-          <img decoding="async"
+          <img
+            decoding="async"
             src="../jpg/logo-sin-fondo2.png"
             alt="Logo Fuente de Vida"
             width="52"
@@ -219,7 +220,8 @@
             loading="lazy"
           />
         </a>
-        <button type="button"
+        <button
+          type="button"
           class="menu-overlay-close"
           id="menuCloseBtn"
           aria-label="Cerrar menú"
@@ -354,48 +356,51 @@
       <h1 class="sr-only" data-i18n="meta.celulas-verde.title">
         Células Verde | Fuente de Vida
       </h1>
-    <!-- ===== CÉLULAS SECTION ===== -->
-    <section class="celulas-section">
-      <div class="container">
-        <div class="celulas-header">
-          <h2 data-i18n="celulas.title">Conéctate en tu comunidad</h2>
-          <div class="divider"></div>
-          <p data-i18n="celulas.subtitle">
-            Únete a una célula y crece espiritualmente con tu comunidad de fe
-          </p>
-        </div>
+      <!-- ===== CÉLULAS SECTION ===== -->
+      <section class="celulas-section">
+        <div class="container">
+          <div class="celulas-header">
+            <h2 data-i18n="celulas.title">Conéctate en tu comunidad</h2>
+            <div class="divider"></div>
+            <p data-i18n="celulas.subtitle">
+              Únete a una célula y crece espiritualmente con tu comunidad de fe
+            </p>
+          </div>
 
-        <!-- Toggle Buttons -->
-        <div class="toggle-buttons">
-          <button type="button"
-            class="toggle-btn active"
-            id="mapToggle"
-            data-view="map"
-            data-i18n="celulas.map"
-          >
-            <i class="fas fa-map-marker-alt" style="margin-right: 8px"></i>Mapa
-          </button>
-          <button type="button"
-            class="toggle-btn"
-            id="listToggle"
-            data-view="list"
-            data-i18n="celulas.list"
-          >
-            <i class="fas fa-list" style="margin-right: 8px"></i>Lista
-          </button>
-        </div>
+          <!-- Toggle Buttons -->
+          <div class="toggle-buttons">
+            <button
+              type="button"
+              class="toggle-btn active"
+              id="mapToggle"
+              data-view="map"
+              data-i18n="celulas.map"
+            >
+              <i class="fas fa-map-marker-alt" style="margin-right: 8px"></i
+              >Mapa
+            </button>
+            <button
+              type="button"
+              class="toggle-btn"
+              id="listToggle"
+              data-view="list"
+              data-i18n="celulas.list"
+            >
+              <i class="fas fa-list" style="margin-right: 8px"></i>Lista
+            </button>
+          </div>
 
-        <!-- Vista del mapa -->
-        <div id="mapView">
-          <div id="map"></div>
-        </div>
+          <!-- Vista del mapa -->
+          <div id="mapView">
+            <div id="map"></div>
+          </div>
 
-        <!-- List View -->
-        <div id="listView">
-          <div id="listContainer"></div>
+          <!-- List View -->
+          <div id="listView">
+            <div id="listContainer"></div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
     </main>
     <!-- ===== PIE DE PÁGINA ===== -->
     <footer>
@@ -417,11 +422,9 @@
         >
       </div>
 
-      <strong>Fuente De Vida</strong>
+      <strong>Fuente de Vida</strong>
 
-      <span
-        >2026 Iglesia Apost?lica Fuente de Vida – Madison, WI</span
-      >
+      <span>2026 Iglesia Apostólica Fuente de Vida – Madison, WI</span>
 
       <div class="footer-contact">
         <a href="tel:+16082176835" class="fc-phone">
@@ -440,6 +443,13 @@
         <a href="mailto:pastorfdvjacobocastillo@gmail.com" class="fc-email">
           <i class="fas fa-envelope" aria-hidden="true"></i>
         </a>
+      </div>
+
+      <div class="privacy-links">
+        <a href="privacidad.html">Privacidad / Privacy</a>
+        <button type="button" data-privacy-preferences>
+          Preferencias / Preferences
+        </button>
       </div>
     </footer>
 

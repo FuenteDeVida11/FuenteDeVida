@@ -1,4 +1,4 @@
-// Network Colors
+// Colores de las redes
 const NETWORK_COLORS = {
   "Red Rosa": "#D4537E",
 
@@ -12,7 +12,7 @@ const NETWORK_COLORS = {
 
   "Red Verde": "#639922",
 };
-// Cell Data
+// Datos de las células
 const cellsData = [
   {
     id: 1,
@@ -1119,9 +1119,9 @@ function initMap() {
 
     maxZoom: 19,
   }).addTo(map);
-  // Add markers for each cell that has coordinates
+  // Agrega un marcador por cada célula con coordenadas
   cellsData.forEach((cell) => {
-    // Only add marker if cell has latitude and longitude
+    // Las células sin coordenadas solo aparecen en la lista
     if (cell.lat && cell.lng) {
       const color = NETWORK_COLORS[cell.red] || "#1a7a8a";
 
@@ -1186,7 +1186,7 @@ function renderListView() {
   listContainer.innerHTML = "";
   // Mostrar todas las Células
   const cellsWithCoordinates = cellsData;
-  // Group cells by red (network)
+  // Agrupa las células por red
   const groupedByRed = {};
 
   cellsWithCoordinates.forEach((cell) => {
@@ -1196,7 +1196,7 @@ function renderListView() {
 
     groupedByRed[cell.red].push(cell);
   });
-  // Render each red group
+  // Genera un bloque por cada red
   Object.entries(groupedByRed).forEach(([red, cells]) => {
     const color = NETWORK_COLORS[red] || "#1a7a8a";
 
@@ -1312,7 +1312,7 @@ function toggleView(view) {
     renderListView();
   }
 }
-// Event Listeners
+// Escuchas de eventos
 document
   .getElementById("mapToggle")
   .addEventListener("click", () => toggleView("map"));
@@ -1330,7 +1330,7 @@ document.addEventListener("fdv:languagechange", () => {
     if (popup && popup.isOpen()) popup.update();
   });
 });
-// Initialize on page load
+// Inicializa la página al terminar de cargar
 document.addEventListener("DOMContentLoaded", function () {
   initMap();
 

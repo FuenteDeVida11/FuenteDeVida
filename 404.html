@@ -59,7 +59,12 @@
     <!-- ===== NAVEGACIÓN ===== -->
     <nav>
       <a href="index.html"
-        ><img decoding="async" src="jpg/logo-sin-fondo2.png" alt="Logo Fuente de Vida" width="48" height="48"
+        ><img
+          decoding="async"
+          src="jpg/logo-sin-fondo2.png"
+          alt="Logo Fuente de Vida"
+          width="48"
+          height="48"
       /></a>
       <ul class="nav-links-horizontal">
         <li>
@@ -86,7 +91,8 @@
         </li>
       </ul>
       <div class="nav-actions">
-        <button type="button"
+        <button
+          type="button"
           class="menu-hamburguesa"
           id="menuBtn"
           aria-label="Abrir menú de navegación"
@@ -142,13 +148,15 @@
 
     <!-- ===== MENÚ OVERLAY DESPLEGABLE ===== -->
     <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
-    <div id="menuOverlay"
+    <div
+      id="menuOverlay"
       class="menu-overlay"
       aria-hidden="true"
       role="dialog"
       aria-modal="true"
       aria-label="Menú principal"
-     inert>
+      inert
+    >
       <div class="menu-overlay-backdrop" aria-hidden="true"></div>
       <div class="menu-overlay-header">
         <a
@@ -156,9 +164,17 @@
           class="menu-overlay-logo"
           aria-label="Inicio - Fuente de Vida"
         >
-          <img decoding="async" src="jpg/logo-sin-fondo2.png" alt="Logo Fuente de Vida" width="52" height="52" loading="lazy" />
+          <img
+            decoding="async"
+            src="jpg/logo-sin-fondo2.png"
+            alt="Logo Fuente de Vida"
+            width="52"
+            height="52"
+            loading="lazy"
+          />
         </a>
-        <button type="button"
+        <button
+          type="button"
           class="menu-overlay-close"
           id="menuCloseBtn"
           aria-label="Cerrar menú"
@@ -292,31 +308,30 @@
 
     <!-- ===== ERROR SECTION ===== -->
     <main id="main">
-    <section class="error-section">
-      <img decoding="async"
-        src="jpg/logo-sin-fondo2.png"
-        alt="Logo Fuente de Vida"
-        data-i18n-alt="nav.logoAlt"
-        class="error-logo"
-      />
-      <div class="error-code">404</div>
-      <h1 class="error-title" data-i18n="404.title">
-        Ups, no encontramos esta página
-      </h1>
-      <p class="error-message" data-i18n="404.message">
-        La página que buscas no existe o ha sido movida. Pero no te preocupes,
-        podemos ayudarte a volver al inicio.
-      </p>
-      <a href="index.html" class="btn btn-primary" data-i18n="404.home">
-        <i class="fas fa-home" style="margin-right: 8px"></i>Volver al inicio
-      </a>
-    </section>
+      <section class="error-section">
+        <img
+          decoding="async"
+          src="jpg/logo-sin-fondo2.png"
+          alt="Logo Fuente de Vida"
+          data-i18n-alt="nav.logoAlt"
+          class="error-logo"
+        />
+        <div class="error-code">404</div>
+        <h1 class="error-title" data-i18n="404.title">
+          Ups, no encontramos esta página
+        </h1>
+        <p class="error-message" data-i18n="404.message">
+          La página que buscas no existe o ha sido movida. Pero no te preocupes,
+          podemos ayudarte a volver al inicio.
+        </p>
+        <a href="index.html" class="btn btn-primary" data-i18n="404.home">
+          <i class="fas fa-home" style="margin-right: 8px"></i>Volver al inicio
+        </a>
+      </section>
     </main>
     <footer>
-      <strong>Fuente De Vida</strong>
-      <span
-        >2026 Iglesia Apost?lica Fuente de Vida – Madison, WI</span
-      >
+      <strong>Fuente de Vida</strong>
+      <span>2026 Iglesia Apostólica Fuente de Vida – Madison, WI</span>
 
       <div class="footer-contact">
         <a href="tel:+16082176835" class="fc-phone">
@@ -334,8 +349,16 @@
           <i class="fas fa-envelope" aria-hidden="true"></i>
         </a>
       </div>
+
+      <div class="privacy-links">
+        <a href="html/privacidad.html">Privacidad / Privacy</a>
+        <button type="button" data-privacy-preferences>
+          Preferencias / Preferences
+        </button>
+      </div>
     </footer>
 
+    <script src="js/analytics.js" defer></script>
     <script src="js/scroll-to-top.js" defer></script>
   </body>
 </html>

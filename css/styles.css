@@ -229,6 +229,27 @@ nav img {
   gap: 12px;
 }
 
+.nav-visit-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 122, 138, 0.42);
+  background: transparent;
+  color: var(--teal-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.nav-visit-cta:hover {
+  border-color: var(--teal);
+  background: rgba(26, 122, 138, 0.08);
+  color: var(--teal-dark);
+}
+
 /* Selector de idioma ES | EN (inyectado por js/i18n.js) */
 .lang-switch {
   display: inline-flex;
@@ -279,6 +300,14 @@ nav img {
 @media (max-width: 900px) {
   .lang-switch--nav {
     display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-visit-cta {
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 0.72rem;
   }
 }
 
@@ -360,6 +389,15 @@ html.i18n-pending body {
   align-items: center;
   gap: 14px;
   pointer-events: auto;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+
+body.menu-open .side-bar {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .side-bar-left {
@@ -419,25 +457,7 @@ html.i18n-pending body {
 
 @media (max-width: 900px) {
   .side-bar {
-    gap: 10px;
-  }
-  .side-bar-left {
-    left: 10px;
-  }
-  .side-bar-right {
-    right: 10px;
-  }
-  .side-bar a,
-  .side-bar button,
-  .side-bar-mute {
-    font-size: 14px;
-  }
-  .side-bar-line {
-    height: 32px;
-  }
-  .side-bar-label {
-    font-size: 0.6rem;
-    letter-spacing: 1.5px;
+    display: none;
   }
 }
 
@@ -1048,6 +1068,14 @@ section.bg-light p {
 .registro-form .btn {
   width: 100%;
   padding: 16px 22px;
+}
+
+.form-submit-group {
+  justify-items: center;
+}
+
+.form-submit-group .form-btn-submit {
+  width: min(320px, 100%);
 }
 
 .form-message {
@@ -2289,15 +2317,50 @@ header + .video-section,
 }
 
 .form-btn-submit {
-  width: 100%;
-  margin-top: 12px;
+  width: min(320px, 100%);
+  margin: 12px auto 0;
 }
 
 .form-confidential {
-  text-align: center;
-  font-size: 0.9rem;
+  margin: 0;
   color: var(--muted);
-  margin-top: 20px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.form-notes {
+  max-width: 920px;
+  margin: 18px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid #dfe7ea;
+}
+
+.form-notes > i {
+  display: none;
+}
+
+.form-notes .form-privacy-link,
+.form-notes .form-reassurance {
+  margin: 4px auto 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.form-notes .form-confidential {
+  max-width: 720px;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.form-notes .form-privacy-link a {
+  font-weight: 700;
+}
+
+.form-reassurance {
+  color: var(--muted);
 }
 
 /* ---- Sección de lectura bíblica ---- */
@@ -2925,6 +2988,144 @@ header + .video-section,
   margin: 0 auto;
 }
 
+.visit-plan-hero {
+  background:
+    linear-gradient(rgba(17, 24, 39, 0.42), rgba(17, 24, 39, 0.42)),
+    url("../jpg/templo.webp") center 36% / cover no-repeat;
+}
+
+.visit-plan-hero .hero-header-content {
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+.visit-plan-hero p {
+  color: var(--white);
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  text-align: center;
+}
+
+.visit-plan-section .container {
+  width: 100%;
+}
+
+.visit-location-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 36px;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.visit-location-card address {
+  margin-bottom: 16px;
+  color: var(--dark);
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.visit-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.visit-info-card {
+  padding: 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadowa);
+}
+
+.visit-info-card > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: rgba(26, 122, 138, 0.1);
+  color: var(--teal);
+  font-size: 1.2rem;
+}
+
+.visit-info-card h3 {
+  margin-bottom: 10px;
+}
+
+.visit-faq {
+  display: grid;
+  gap: 14px;
+}
+
+.visit-faq details {
+  overflow: hidden;
+  border: 1px solid #dbe2e8;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.visit-faq summary {
+  padding: 20px 24px;
+  cursor: pointer;
+  color: var(--dark);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.visit-faq summary:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: -4px;
+}
+
+.visit-faq details[open] summary {
+  color: var(--teal-dark);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.visit-faq p {
+  padding: 20px 24px 24px;
+}
+
+.visit-final-section {
+  max-width: 100%;
+  background: var(--cream);
+}
+
+.visit-final-cta {
+  text-align: center;
+}
+
+.visit-final-cta .divider,
+.visit-final-cta p {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.visit-final-cta p {
+  margin-bottom: 26px;
+}
+
+@media (max-width: 700px) {
+  .visit-location-card,
+  .visit-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .visit-location-card {
+    padding: 28px 24px;
+  }
+}
+
 /* Usa imágenes verticales "-telefono" solo en pantallas de teléfono. */
 @media (max-width: 640px) {
   .header-historia {
@@ -2944,4 +3145,147 @@ header + .video-section,
 .contact-celulas-general {
   background-color: #060105;
   color: #fff;
+}
+
+.privacy-links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.privacy-links a,
+.privacy-links button {
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.privacy-consent {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10000;
+  width: min(390px, calc(100% - 40px));
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 13px;
+  color: #fff;
+  background: rgba(16, 24, 32, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.privacy-consent__content strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 1rem;
+}
+
+.privacy-consent p {
+  margin: 0;
+  color: #dce2e8;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.privacy-consent__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.privacy-consent__link {
+  margin-right: auto;
+  color: #dce2e8;
+  font-size: 0.8rem;
+  text-underline-offset: 2px;
+}
+
+.privacy-consent__button {
+  padding: 7px 11px;
+  color: #101820;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #fff;
+  border: 1px solid #fff;
+  border-radius: 7px;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.privacy-consent__button:hover {
+  transform: translateY(-1px);
+  background: #eef2f5;
+}
+
+.privacy-consent__button--secondary {
+  color: #fff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.privacy-consent__button--secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.legal-page {
+  width: min(900px, calc(100% - 32px));
+  margin: 32px auto;
+  color: #20252b;
+}
+
+.legal-page section {
+  margin-top: 32px;
+  padding: 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.legal-page h1,
+.legal-page h2 {
+  color: #18263b;
+}
+
+.legal-page h2 {
+  margin-top: 26px;
+  font-size: 1.25rem;
+}
+
+.legal-page__back {
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .privacy-consent {
+    right: 12px;
+    bottom: 12px;
+    width: min(390px, calc(100% - 24px));
+    padding: 14px;
+  }
+
+  .privacy-consent__actions {
+    gap: 7px;
+  }
+
+  .privacy-consent__link {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .legal-page section {
+    padding: 20px;
+  }
 }

@@ -1,71 +1,130 @@
-![Preview](./docs/preview.png)
-
 # Fuente de Vida — Church Website
 
-A static, multi-page website for Fuente de Vida, a Christian church in Madison, WI. Built as a fully static site (no backend, no build tools) with a few JavaScript-powered interactive features layered on top of vanilla HTML/CSS/JS.
+Static, bilingual (Spanish / English) website for **Iglesia Apostólica Fuente de Vida**, a church in Madison, WI. Built with plain HTML, CSS and JavaScript. There is no framework, no bundler and no backend.
 
 **Live site:** [https://fuentedevidawi.com](https://fuentedevidawi.com)
 
+---
+
 ## Features
 
-- **Bible verse lookup** — search any verse by reference (e.g. `Juan 3:16`) in either Spanish (RVR1960, via `biblia-api.qhar.in`) or English (KJV, via the `wldeh/bible-api` dataset on jsDelivr), with request timeouts and response validation before anything is rendered.
-- **Interactive cell group (células) map** — built with Leaflet.js + OpenStreetMap tiles, with map pins and list-view badges color-coded per network/group (`NETWORK_COLORS` mapping), plus a toggle between map view and list view.
-- **Sermon archive with live search** — a filterable list of past sermons (title/preacher) with an embedded YouTube player for the featured sermon and thumbnail cards for the rest.
-- **Visitor registration form** — sends submissions via EmailJS (no custom backend). Hardened against spam with an invisible honeypot field, a submit-cooldown (session-scoped, no persistent tracking), and a disabled "sending..." state to prevent duplicate submits.
-- **Google Analytics (GA4)** integration with a simple opt-out mechanism (`?noanalytics=1` / `disableAnalyticsTracking()`), so tracking can be disabled per-browser without a cookie banner library.
-- **Bilingual-friendly content** — service schedules and key strings are written to serve both Spanish- and English-speaking visitors; a small `window.t(key, fallback)` helper exists in the code as a first step toward full string externalization (see note below).
-- **Reusable scroll-to-top button** — a single self-contained script injects the button and its behavior on every page, no HTML duplication required.
-- **SEO basics** — `sitemap.xml`, `robots.txt`, canonical URLs, Open Graph/Twitter meta tags, and a custom `404.html`.
+| Feature | Where | Notes |
+| --- | --- | --- |
+| **Spanish / English toggle** | [js/i18n.js](js/i18n.js), `js/translations*.js` | Language priority: `?lang=en` link → saved choice (`localStorage`) → browser language → Spanish. Also updates `<html lang>` and `og:locale`. |
+| **Bible verse lookup** | [js/bible-search.js](js/bible-search.js) | Spanish RVR1960 via `biblia-api.qhar.in`; English KJV via the `wldeh/bible-api` dataset on jsDelivr. Responses are validated and rendered with DOM nodes, never `innerHTML`. |
+| **Cell group (células) maps** | `html/celulas-*.html`, `js/cell-map-*.js` | Leaflet + OpenStreetMap, one page per network (azul, roja, rosa, verde, morada, jóvenes, FDV), with map and list views. |
+| **Latest sermon and transcripts** | [html/ultimo-sermon.html](html/ultimo-sermon.html), [html/transcripciones/](html/transcripciones/) | YouTube embed, sermon search, and a transcript reader with ES/EN versions of each sermon (`<slug>.html` / `<slug>-en.html`). |
+| **Visit / registration form** | [js/visit-form.js](js/visit-form.js), [google-apps-script/](google-apps-script/) | Saves to a Google Sheet through Apps Script, with EmailJS kept in parallel during the transition. Optional Cloudflare Turnstile bot check. Honeypot, `sessionStorage` cooldown, and server-side validation and rate limits. Setup: [docs/FORMULARIO-GOOGLE-SHEETS.md](docs/FORMULARIO-GOOGLE-SHEETS.md). |
+| **Privacy-first analytics** | [js/analytics.js](js/analytics.js) | GA4 loads **only after the visitor accepts** the consent banner. `?noanalytics=1` / `?noanalytics=0` set the preference, and `disableAnalyticsTracking()` turns it off from the console. |
+| **Monthly summary** | [google-apps-script/resumen-mensual.gs](google-apps-script/resumen-mensual.gs) | Apps Script that writes GA4, Search Console and form totals (no personal data) to a separate sheet each month. Setup: [docs/RESUMEN-MENSUAL.md](docs/RESUMEN-MENSUAL.md). |
+| **SEO** | `sitemap.xml`, `robots.txt`, page `<head>`s | Canonical URLs, Open Graph / Twitter tags, custom [404.html](404.html). |
 
-## Tech Stack
+## Tech stack
 
-- **HTML5 / CSS3** — vanilla CSS with custom properties (CSS variables) for theming, no preprocessor.
-- **JavaScript (vanilla)** — no framework, no bundler; each page is a self-contained HTML file with inline `<script>` blocks plus a couple of shared `.js` files.
-- **[Leaflet.js](https://leafletjs.com/)** — interactive maps for the cell groups page.
-- **[EmailJS](https://www.emailjs.com/)** — client-side email delivery for the registration form (no server required).
-- **Font Awesome** (via cdnjs) — icons.
-- **GitHub Pages** — static hosting, custom domain via `CNAME` + DNS managed through Squarespace.
-- **Google Analytics (GA4)** + **Google Search Console** — analytics and search indexing/SEO monitoring.
+- **HTML5 / CSS3** with custom properties, no preprocessor
+- **Vanilla JavaScript** loaded as external files from `js/`, with no inline scripts
+- **[Leaflet](https://leafletjs.com/)** 1.9.4 (unpkg), **[EmailJS](https://www.emailjs.com/)** 4.4.1 (jsDelivr), **Font Awesome** (cdnjs), **Google Fonts**
+- **GitHub Pages** hosting, custom domain via [CNAME](CNAME), DNS on Squarespace (optionally proxied through Cloudflare, see [docs/CLOUDFLARE-SECURITY.md](docs/CLOUDFLARE-SECURITY.md))
+- **Node.js** (development only) for the validation scripts
 
-## Notable Technical Decisions
-
-- **Content-Security-Policy via `<meta>` tag, not HTTP headers.** GitHub Pages doesn't allow custom response headers, so the CSP is declared per-page as a `<meta http-equiv="Content-Security-Policy">` with an explicit allowlist of every external domain the site actually calls (Leaflet/unpkg, Google Fonts, the two Bible APIs, EmailJS, YouTube, Google Analytics). `'unsafe-inline'` is intentionally kept for `script-src`/`style-src` because the site has many inline `<script>`/`style` blocks and no build step to generate per-request nonces — a deliberate, documented trade-off rather than an oversight.
-- **Spam protection without a backend.** Since the contact/registration form has no server of its own (EmailJS handles delivery), abuse mitigation is done entirely client-side: an invisible honeypot field, a `sessionStorage`-based cooldown (not `localStorage`, to avoid persistent cross-session tracking), and a disabled submit button during in-flight requests.
-- **Subresource Integrity pinned to real, verified hashes.** Every third-party script/stylesheet loaded from a CDN (Leaflet, Font Awesome, EmailJS) ships with an `integrity` attribute computed from the actual bytes served by that CDN at the pinned version — not guessed — so a compromised or tampered CDN response would simply fail to load rather than execute.
-- **Defensive parsing of third-party API responses.** The Bible-lookup fetches validate response shape before touching the DOM and render results with `textContent`/DOM nodes instead of `innerHTML`, so a malformed or malicious API response can't inject markup into the page.
-- **Security review tooling.** `.github/scripts/security-audit.js` checks for likely secrets, broken local references, unsafe external links, and unpinned GitHub Actions in CI.
-
-## Project Structure
+## Project structure
 
 ```
-├── index.html              # Home page
-├── 404.html                 # Custom error page
-├── CNAME                    # GitHub Pages custom domain
-├── robots.txt, sitemap.xml  # SEO
-├── css/                     # Shared stylesheet
-├── js/                      # Shared scripts (e.g. scroll-to-top.js)
-├── jpg/                     # Site images
-├── html/                    # Secondary pages (sermons, cell groups, leadership, events, etc.)
-├── docs/                    # Documentation assets (e.g. preview screenshot)
-└── .github/                 # CI, Dependabot, and repository security checks
+├── index.html                # Home page
+├── 404.html                  # Custom error page
+├── CNAME                     # GitHub Pages custom domain
+├── robots.txt, sitemap.xml   # SEO
+├── html/                     # Secondary pages
+│   ├── celulas-*.html        #   Cell group pages (one per network)
+│   ├── eventos.html, nuestra-historia.html, nuestras-creencias.html,
+│   │   nuestro-liderazgo.html, planifica-tu-visita.html, privacidad.html,
+│   │   redes.html, ultimo-sermon.html
+│   └── transcripciones/      #   Sermon transcripts (ES + "-en" EN versions)
+├── css/                      # styles.css (global), cell-groups-*.css, 404.css
+├── js/                       # Shared scripts, i18n engine and translation dictionaries
+├── jpg/                      # Images (originals + .webp versions) and favicons
+├── mp4/                      # Hero / background video
+├── docs/                     # Operations docs (Cloudflare headers, domain recovery, form → Google Sheets)
+├── google-apps-script/       # Apps Scripts pasted into Google (visit form, monthly analytics summary)
+├── .github/
+│   ├── workflows/html-validate.yml   # CI: audit, asset check, W3C validation
+│   ├── scripts/security-audit.js     # Secret / link / a11y / Actions-pinning checks
+│   ├── scripts/check-assets.js       # Case-sensitive local file reference check
+│   └── dependabot.yml
+└── REVISION-TRADUCCIONES.md  # Proposed translation changes awaiting review
 ```
 
-## Running Locally
+`python/`, `prompts/`, `.venv/` and `node_modules/` are local tooling and are git-ignored.
 
-This is a fully static site — no build step, no dependencies to install. Any static file server works:
+## Running locally
+
+No build step is needed. Serve the folder with any static file server:
 
 ```bash
-# Option 1: Python (built-in, no install needed)
+# Python (built in)
 python -m http.server 8000
 
-# Option 2: VS Code "Live Server" extension
-# Right-click index.html → "Open with Live Server"
+# or Node
+npx serve .
+
+# or VS Code: right-click index.html → "Open with Live Server"
 ```
 
-Then open `http://localhost:8000` in your browser.
+Open <http://localhost:8000>. Use a server instead of opening files with `file://`, because `fetch()`, EmailJS and `localStorage` won't all work under `file://`.
 
-> Serving over `http://`/`https://` (rather than opening the file directly with `file://`) is required for EmailJS and some `fetch()` calls to work correctly in the browser.
+## Checks before pushing
+
+```bash
+npm run audit         # security-audit.js: likely secrets, missing alt / lang,
+                      # javascript: URLs, target=_blank without rel=noopener,
+                      # broken local references, unpinned GitHub Actions
+npm run check:assets  # every local href/src/url() exists with the exact same casing
+npm run validate      # both of the above
+```
+
+GitHub Pages runs on Linux, so `Photo.JPG` and `photo.jpg` are different files there. `check:assets` catches casing mismatches that work on Windows but break in production.
+
+CI ([html-validate.yml](.github/workflows/html-validate.yml)) runs these checks plus the W3C HTML5 validator (vnu) on every push and PR to `master`/`main`.
+
+## Common tasks
+
+### Add or change translated text
+
+1. Mark up the element with a key, for example `<p data-i18n="home.welcome">Bienvenidos</p>`. Other attributes: `data-i18n-html`, `-placeholder`, `-aria`, `-alt`, `-title`.
+2. Add the key to both the `es` and `en` blocks of the matching dictionary: [js/translations.js](js/translations.js) for shared strings, or `js/translations-<page>.js` for one page.
+3. From JavaScript, use `window.t("key", "fallback")` and listen for the `fdv:languagechange` event on `document`.
+
+### Add a sermon transcript
+
+1. Copy an existing pair in [html/transcripciones/](html/transcripciones/) to `<slug>.html` and `<slug>-en.html`.
+2. Link it from the sermon list in [html/ultimo-sermon.html](html/ultimo-sermon.html) and add both URLs to [sitemap.xml](sitemap.xml).
+3. Run `npm run validate`.
+
+### Add a new page
+
+1. Copy the `<head>` from an existing page in `html/`. It has the CSP, favicons, canonical and OG tags, and the `translations.js` → `i18n.js` load order.
+2. Update the canonical / OG URLs and add the page to [sitemap.xml](sitemap.xml).
+3. If the page calls a new external domain, add that domain to the CSP `<meta>` **and** to the header rule in [docs/CLOUDFLARE-SECURITY.md](docs/CLOUDFLARE-SECURITY.md).
+
+### Images
+
+Provide a `.webp` version next to the original and reference the `.webp`. Provide a separate `-telefono` variant when a mobile crop is needed.
+
+## Security notes
+
+- **CSP in a `<meta>` tag.** GitHub Pages can't send custom headers, so every page declares a Content-Security-Policy that lists each external domain it uses. `script-src` does **not** allow `'unsafe-inline'`, which is why every script lives in `js/`. Don't add inline `<script>` blocks or `onclick=` handlers. `style-src` still allows inline styles.
+- **Subresource Integrity.** Every CDN script and stylesheet is pinned to a version and has an `integrity` hash taken from the bytes the CDN actually serves. When you upgrade a library, recompute the hash:
+  ```bash
+  curl -s <url> | openssl dgst -sha384 -binary | openssl base64 -A
+  ```
+- **Untrusted API data** is validated and inserted with `textContent` / DOM APIs.
+- **GitHub Actions** are pinned to full commit SHAs. Dependabot keeps them updated.
+- **Domain and account control:** see [docs/DOMAIN-RECOVERY.md](docs/DOMAIN-RECOVERY.md).
+
+## Deployment
+
+Pushing to the default branch of the production repository publishes the site through GitHub Pages. No build is needed: the repository root is the site root.
 
 ## License / Author
 
-Developed and maintained solely by **Jorge** (Igelsia / Fuente de Vida). All rights reserved.
+Developed and maintained by **Jorge** for Iglesia Apostólica Fuente de Vida. All rights reserved.

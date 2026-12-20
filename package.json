@@ -1,4 +1,9 @@
 {
+  "scripts": {
+    "audit": "node .github/scripts/security-audit.js",
+    "check:assets": "node .github/scripts/check-assets.js",
+    "validate": "npm run audit && npm run check:assets"
+  },
   "dependencies": {
     "motion": "^13.2.0"
   }

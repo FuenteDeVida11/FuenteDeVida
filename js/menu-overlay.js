@@ -1,10 +1,46 @@
 // Control compartido del menú overlay desplegable y las barras laterales
 document.addEventListener("DOMContentLoaded", function () {
+  function addPlanVisitLink() {
+    if (!menuOverlay) return;
+    if (menuOverlay.querySelector('a[href$="planifica-tu-visita.html"]'))
+      return;
+
+    const visitLinks = menuOverlay.querySelector(".menu-col-links");
+    if (!visitLinks) return;
+
+    const isInternalPage = window.location.pathname.indexOf("/html/") !== -1;
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = (isInternalPage ? "" : "html/") + "planifica-tu-visita.html";
+    link.setAttribute("data-i18n", "menu.planVisit");
+    link.innerHTML =
+      '<i class="fas fa-route" aria-hidden="true"></i> Planifica tu Visita';
+    item.appendChild(link);
+    visitLinks.insertBefore(item, visitLinks.firstChild);
+
+    if (window.FDV_I18N && typeof window.FDV_I18N.apply === "function") {
+      window.FDV_I18N.apply();
+    }
+  }
+
   const menuBtn = document.getElementById("menuBtn");
   const menuCloseBtn = document.getElementById("menuCloseBtn");
   const menuOverlay = document.getElementById("menuOverlay");
   const menuBackdrop = document.getElementById("menuBackdrop");
   let previousFocus = null;
+  const sideBars = document.querySelectorAll(".side-bar");
+
+  function setSideBarsHidden(isHidden) {
+    sideBars.forEach(function (sideBar) {
+      sideBar.inert = isHidden;
+      if (isHidden) {
+        sideBar.setAttribute("aria-hidden", "true");
+      } else {
+        sideBar.removeAttribute("aria-hidden");
+      }
+    });
+    document.body.classList.toggle("menu-open", isHidden);
+  }
 
   function setMenuInert(isInert) {
     if (!menuOverlay) return;
@@ -42,6 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
       menuBtn.classList.add("active");
       menuBtn.setAttribute("aria-expanded", "true");
     }
+    setSideBarsHidden(true);
     document.body.style.overflow = "hidden";
     window.setTimeout(function () {
       if (!menuOverlay.classList.contains("active")) return;
@@ -65,6 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
       menuBtn.classList.remove("active");
       menuBtn.setAttribute("aria-expanded", "false");
     }
+    setSideBarsHidden(false);
     document.body.style.overflow = "";
     setMenuInert(true);
     if (previousFocus && typeof previousFocus.focus === "function") {
@@ -97,6 +135,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (menuOverlay) {
+    addPlanVisitLink();
     setMenuInert(true);
     const menuLinks = menuOverlay.querySelectorAll("a");
     menuLinks.forEach(function (link) {

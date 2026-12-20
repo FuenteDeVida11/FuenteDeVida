@@ -20,10 +20,7 @@
       "Así que si Dios nos ha visitado con el propósito de que hagamos su voluntad",
       "Responder al propósito de Dios",
     ],
-    [
-      "Póngase sobre sus pies, iglesia.",
-      "Seis maneras de vivir el propósito",
-    ],
+    ["Póngase sobre sus pies, iglesia.", "Seis maneras de vivir el propósito"],
     ["Llamamiento al altar", "Un llamado a responder"],
     ["Oración de entrega Padre", "Oración final"],
   ];
@@ -56,11 +53,20 @@
     ["Vamos a ponernos de pie a leer una porción bíblica", "Lectura bíblica"],
     ["Amado Dios, gracias por tu Palabra bendita", "Oración"],
     ["Quiero predicarles bajo el título", "El mensaje"],
-    ["Y la iglesia está encomendada por Dios", "Llevar el mensaje del evangelio"],
+    [
+      "Y la iglesia está encomendada por Dios",
+      "Llevar el mensaje del evangelio",
+    ],
     ["Pero ¿qué es contactar?", "El poder de contactar"],
-    ["La Biblia nos habla una historia en el libro de Hechos", "Felipe y el eunuco"],
+    [
+      "La Biblia nos habla una historia en el libro de Hechos",
+      "Felipe y el eunuco",
+    ],
     ["¿Qué siente alguien que transmite?", "El sentir de quien transmite"],
-    ["Una mujer de contacto, de la que ni siquiera conocemos", "La mujer samaritana"],
+    [
+      "Una mujer de contacto, de la que ni siquiera conocemos",
+      "La mujer samaritana",
+    ],
   ];
 
   const contactingPowerHeadingsEnglish = [
@@ -69,9 +75,18 @@
     ["I want to preach to you under the title", "The Message"],
     ["God has commissioned the church to carry", "Carrying the Gospel Message"],
     ["But what does it mean to make contact?", "The Power of Making Contact"],
-    ["The Bible tells us a story in Acts chapter 8", "Philip and the Ethiopian Official"],
-    ["What does someone who carries a message feel?", "The Heart of a Messenger"],
-    ["A woman who made contact, whose name we do not even know", "The Samaritan Woman"],
+    [
+      "The Bible tells us a story in Acts chapter 8",
+      "Philip and the Ethiopian Official",
+    ],
+    [
+      "What does someone who carries a message feel?",
+      "The Heart of a Messenger",
+    ],
+    [
+      "A woman who made contact, whose name we do not even know",
+      "The Samaritan Woman",
+    ],
   ];
 
   const scriptureQuotes = [
@@ -161,7 +176,9 @@
     const fragment = document.createDocumentFragment();
     let cursor = 0;
     nonOverlapping.forEach(function (match) {
-      fragment.appendChild(document.createTextNode(text.slice(cursor, match.start)));
+      fragment.appendChild(
+        document.createTextNode(text.slice(cursor, match.start)),
+      );
       const verse = document.createElement("mark");
       verse.className = "transcript-verse";
       verse.textContent = text.slice(match.start, match.end);
@@ -176,8 +193,7 @@
     if (!article || article.dataset.formatted === "true") return;
     const body = article.querySelector(".transcript-body");
     if (!body) return;
-    const language =
-      article.dataset.transcriptLanguage || article.lang || "es";
+    const language = article.dataset.transcriptLanguage || article.lang || "es";
     const isContactingPower =
       article.dataset.transcriptSermon === "contacting-power";
     const headings = isContactingPower
@@ -215,9 +231,7 @@
         text.startsWith("Póngase sobre sus pies, iglesia.") ||
         text.startsWith("Stand up, church.")
       ) {
-        const pointMatches = Array.from(
-          text.matchAll(/(?:^|\s)([1-6])\.\s+/g),
-        );
+        const pointMatches = Array.from(text.matchAll(/(?:^|\s)([1-6])\.\s+/g));
         if (pointMatches.length === 6) {
           const lead = document.createElement("p");
           lead.textContent = text.slice(0, pointMatches[0].index).trim();
@@ -246,8 +260,6 @@
   window.FDV_FORMAT_TRANSCRIPT = formatTranscript;
 
   document.addEventListener("DOMContentLoaded", function () {
-    document
-      .querySelectorAll(".transcript-page")
-      .forEach(formatTranscript);
+    document.querySelectorAll(".transcript-page").forEach(formatTranscript);
   });
 })();

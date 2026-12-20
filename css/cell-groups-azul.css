@@ -1,453 +1,369 @@
-/* Células Section Styles */
+/* Estilos de la sección de células */
 
-    .celulas-section {
+.celulas-section {
+  padding: 80px 32px;
 
-      padding: 80px 32px;
+  background-color: var(--white);
+}
 
-      background-color: var(--white);
+.celulas-header {
+  text-align: center;
 
-    }
+  margin-bottom: 60px;
+}
 
-    .celulas-header {
+.celulas-header h2 {
+  margin-bottom: 12px;
+}
 
-      text-align: center;
+.celulas-header p {
+  font-size: 1.1rem;
 
-      margin-bottom: 60px;
+  color: var(--muted);
 
-    }
+  margin: 0 auto;
 
-    .celulas-header h2 {
+  max-width: 500px;
+}
 
-      margin-bottom: 12px;
+.divider {
+  width: 80px;
 
-    }
+  height: 3px;
 
-    .celulas-header p {
+  background: linear-gradient(to right, var(--teal), var(--gold));
 
-      font-size: 1.1rem;
+  margin: 24px auto;
+}
 
-      color: var(--muted);
+.toggle-buttons {
+  display: flex;
 
-      margin: 0 auto;
+  gap: 16px;
 
-      max-width: 500px;
+  justify-content: center;
 
-    }
+  margin-bottom: 40px;
+}
 
-    .divider {
+.toggle-btn {
+  padding: 12px 32px;
 
-      width: 80px;
+  border: 2px solid var(--teal);
 
-      height: 3px;
+  background-color: var(--white);
 
-      background: linear-gradient(to right, var(--teal), var(--gold));
+  color: var(--teal);
 
-      margin: 24px auto;
+  font-weight: 700;
 
-    }
+  font-size: 1rem;
 
-    .toggle-buttons {
+  border-radius: 8px;
 
-      display: flex;
+  cursor: pointer;
 
-      gap: 16px;
+  transition: all 0.3s ease;
 
-      justify-content: center;
+  text-transform: uppercase;
 
-      margin-bottom: 40px;
+  letter-spacing: 0.5px;
+}
 
-    }
+.toggle-btn:hover {
+  background-color: var(--teal-light);
+}
 
-    .toggle-btn {
+.toggle-btn.active {
+  background-color: var(--teal);
 
-      padding: 12px 32px;
+  color: var(--white);
+}
+/* Vista del mapa */
+#mapView {
+  display: block;
 
-      border: 2px solid var(--teal);
+  margin-bottom: 40px;
+}
 
-      background-color: var(--white);
+#mapView.hidden {
+  display: none;
+}
 
-      color: var(--teal);
+#map {
+  height: 500px;
 
-      font-weight: 700;
+  border-radius: 12px;
 
-      font-size: 1rem;
+  box-shadow: var(--shadow);
 
-      border-radius: 8px;
+  margin-bottom: 40px;
+}
+/* Vista de lista */
+#listView {
+  display: none;
+}
 
-      cursor: pointer;
+#listView.active {
+  display: block;
+}
 
-      transition: all 0.3s ease;
+.red-group {
+  margin-bottom: 48px;
+}
 
-      text-transform: uppercase;
+.red-group-title {
+  display: flex;
 
-      letter-spacing: 0.5px;
+  align-items: center;
 
-    }
+  gap: 12px;
 
-    .toggle-btn:hover {
-    
-      background-color: var(--teal-light);
-    
-    }
+  margin-bottom: 24px;
 
-    .toggle-btn.active {
-    
-      background-color: var(--teal);
-    
-      color: var(--white);
-    
-    }
-    /* Map View */
-    #mapView {
-    
-      display: block;
-    
-      margin-bottom: 40px;
-    
-    }
-    
-    #mapView.hidden {
-    
-      display: none;
-    
-    }
-
-    #map {
-    
-      height: 500px;
-    
-      border-radius: 12px;
-    
-      box-shadow: var(--shadow);
-    
-      margin-bottom: 40px;
-    
-    }
-    /* List View */
-    #listView {
-     
-      display: none;
-   
-    }
-
-    #listView.active {
-     
-      display: block;
-    
-    }
-
-    .red-group {
-    
-      margin-bottom: 48px;
-    
-    }
-
-    .red-group-title {
-    
-      display: flex;
-    
-      align-items: center;
-    
-      gap: 12px;
-    
-      margin-bottom: 24px;
-    
-      font-size: 1.2rem;
-    
-      font-weight: 700;
-    
-      color: var(--dark);
-    
-    }
-
-    .red-color-badge {
-    
-      width: 24px;
-    
-      height: 24px;
-    
-      border-radius: 0;
-    
-      flex-shrink: 0;
-    
-    }
-
-    .cells-grid {
-    
-      display: grid;
-    
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    
-      gap: 24px;
-    
-    }
-
-    .cell-card {
-    
-      background-color: var(--white);
-    
-      border: 1px solid #e0e0e0;
-    
-      border-left: 4px solid;
-    
-      border-radius: 8px;
-    
-      padding: 24px;
-    
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    
-      transition: all 0.3s ease;
-    
-    }
-
-    .cell-card:hover {
-    
-      box-shadow: var(--shadow);
-    
-      transform: translateY(-2px);
-    
-    }
-
-    .cell-badge {
-    
-      display: inline-block;
-    
-      padding: 6px 12px;
-    
-      border-radius: 20px;
-    
-      font-size: 0.85rem;
-    
-      font-weight: 700;
-    
-      text-transform: uppercase;
-    
-      margin-bottom: 16px;
-    
-      color: var(--white);
-    
-    }
-
-    .cell-card h3 {
-    
-      font-size: 1.2rem;
-    
-      margin-bottom: 16px;
-    
-      color: var(--dark);
-    
-    }
-
-    .cell-info {
-    
-      margin-bottom: 12px;
-    
-      font-size: 0.95rem;
-    
-      color: var(--text);
-    
-    }
-
-    .cell-info strong {
-    
-      color: var(--dark);
-    
-      font-weight: 700;
-    
-    }
-
-    .cell-address {
-    
-      margin-top: 16px;
-    
-      padding-top: 16px;
-    
-      border-top: 1px solid #f0f0f0;
-    
-      font-size: 0.9rem;
-    
-      color: var(--muted);
-    
-      display: flex;
-    
-      gap: 8px;
-    
-    }
-
-    .cell-address i {
-    
-      color: var(--teal);
-    
-      flex-shrink: 0;
-    
-      margin-top: 2px;
-    
-    }
-
-    .whatsapp-btn {
-    
-      display: inline-flex;
-    
-      align-items: center;
-    
-      gap: 8px;
-    
-      margin-top: 16px;
-    
-      padding: 10px 16px;
-    
-      background-color: #25D366;
-    
-      color: var(--white);
-    
-      border: none;
-    
-      border-radius: 6px;
-    
-      font-weight: 700;
-    
-      font-size: 0.9rem;
-    
-      text-decoration: none;
-    
-      cursor: pointer;
-    
-      transition: background-color 0.3s ease;
-    
-    }
-
-    .whatsapp-btn:hover {
-    
-      background-color: #20ba5a;
-    
-    }
-
-    .leaflet-popup-content-wrapper {
-    
-      border-radius: 8px;
-    
-      box-shadow: var(--shadow);
-    
-    }
-
-    .popup-content {
-    
-      font-size: 0.9rem;
-    
-      max-width: 250px;
-    
-    }
-
-    .popup-badge {
-    
-      display: inline-block;
-    
-      padding: 6px 12px;
-    
-      border-radius: 20px;
-    
-      font-size: 0.8rem;
-    
-      font-weight: 700;
-    
-      text-transform: uppercase;
-    
-      color: var(--white);
-    
-      margin-bottom: 8px;
-    
-      margin-top: 4px;
-    
-    }
-
-    .popup-info {
-    
-      margin: 8px 0;
-    
-      line-height: 1.5;
-    
-    }
-
-    .popup-info strong {
-    
-      color: var(--dark);
-    
-    }
-
-    .popup-whatsapp {
-    
-      display: inline-flex;
-    
-      align-items: center;
-    
-      gap: 6px;
-    
-      margin-top: 8px;
-    
-      padding: 8px 12px;
-    
-      background-color: #25D366;
-    
-      color: var(--white);
-    
-      border: none;
-    
-      border-radius: 6px;
-    
-      font-weight: 700;
-    
-      font-size: 0.8rem;
-    
-      text-decoration: none;
-    
-      cursor: pointer;
-    
-      transition: background-color 0.3s ease;
-    
-    }
-
-    .popup-whatsapp:hover {
-    
-      background-color: #20ba5a;
-    
-    }
-
-    @media (max-width: 768px) {
-    
-      .celulas-section {
-    
-        padding: 60px 16px;
-    
-      }
-
-      .toggle-buttons {
-    
-        flex-direction: column;
-    
-      }
-
-      .toggle-btn {
-    
-        width: 100%;
-    
-      }
-
-      #map {
-    
-        height: 350px;
-    
-      }
-
-      .cells-grid {
-    
-        grid-template-columns: 1fr;
-    
-      }
-
-      .red-group-title {
-    
-        font-size: 1.1rem;
-    
-      }
-    
-    }
+  font-size: 1.2rem;
+
+  font-weight: 700;
+
+  color: var(--dark);
+}
+
+.red-color-badge {
+  width: 24px;
+
+  height: 24px;
+
+  border-radius: 0;
+
+  flex-shrink: 0;
+}
+
+.cells-grid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+
+  gap: 24px;
+}
+
+.cell-card {
+  background-color: var(--white);
+
+  border: 1px solid #e0e0e0;
+
+  border-left: 4px solid;
+
+  border-radius: 8px;
+
+  padding: 24px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  transition: all 0.3s ease;
+}
+
+.cell-card:hover {
+  box-shadow: var(--shadow);
+
+  transform: translateY(-2px);
+}
+
+.cell-badge {
+  display: inline-block;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  font-size: 0.85rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  margin-bottom: 16px;
+
+  color: var(--white);
+}
+
+.cell-card h3 {
+  font-size: 1.2rem;
+
+  margin-bottom: 16px;
+
+  color: var(--dark);
+}
+
+.cell-info {
+  margin-bottom: 12px;
+
+  font-size: 0.95rem;
+
+  color: var(--text);
+}
+
+.cell-info strong {
+  color: var(--dark);
+
+  font-weight: 700;
+}
+
+.cell-address {
+  margin-top: 16px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid #f0f0f0;
+
+  font-size: 0.9rem;
+
+  color: var(--muted);
+
+  display: flex;
+
+  gap: 8px;
+}
+
+.cell-address i {
+  color: var(--teal);
+
+  flex-shrink: 0;
+
+  margin-top: 2px;
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 16px;
+
+  padding: 10px 16px;
+
+  background-color: #25d366;
+
+  color: var(--white);
+
+  border: none;
+
+  border-radius: 6px;
+
+  font-weight: 700;
+
+  font-size: 0.9rem;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: background-color 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+  background-color: #20ba5a;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+
+  box-shadow: var(--shadow);
+}
+
+.popup-content {
+  font-size: 0.9rem;
+
+  max-width: 250px;
+}
+
+.popup-badge {
+  display: inline-block;
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  font-size: 0.8rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  color: var(--white);
+
+  margin-bottom: 8px;
+
+  margin-top: 4px;
+}
+
+.popup-info {
+  margin: 8px 0;
+
+  line-height: 1.5;
+}
+
+.popup-info strong {
+  color: var(--dark);
+}
+
+.popup-whatsapp {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  margin-top: 8px;
+
+  padding: 8px 12px;
+
+  background-color: #25d366;
+
+  color: var(--white);
+
+  border: none;
+
+  border-radius: 6px;
+
+  font-weight: 700;
+
+  font-size: 0.8rem;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: background-color 0.3s ease;
+}
+
+.popup-whatsapp:hover {
+  background-color: #20ba5a;
+}
+
+@media (max-width: 768px) {
+  .celulas-section {
+    padding: 60px 16px;
+  }
+
+  .toggle-buttons {
+    flex-direction: column;
+  }
+
+  .toggle-btn {
+    width: 100%;
+  }
+
+  #map {
+    height: 350px;
+  }
+
+  .cells-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .red-group-title {
+    font-size: 1.1rem;
+  }
+}

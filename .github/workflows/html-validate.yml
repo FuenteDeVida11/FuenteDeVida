@@ -20,10 +20,10 @@ jobs:
           persist-credentials: false
 
       - name: Run repository security audit
-        run: node .github/scripts/security-audit.js
+        run: npm run audit
 
       - name: Check local asset references
-        run: node .github/scripts/check-assets.js
+        run: npm run check:assets
 
       - name: Run HTML5 Validator
         uses: Cyb3r-Jak3/html5validator-action@6f62a310ddc3c79a97ec2ba0f85253a5ea356688 # v7.2.0

@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   const dialog = document.getElementById("transcriptDialog");
-  const closeButton = dialog && dialog.querySelector(".transcript-dialog-close");
+  const closeButton =
+    dialog && dialog.querySelector(".transcript-dialog-close");
   const list = document.getElementById("transcriptList");
   const content = document.getElementById("transcriptContent");
   const status = document.getElementById("transcriptStatus");
@@ -63,7 +64,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function updateNavigation() {
     previousButton.disabled = currentIndex <= 0;
-    nextButton.disabled = currentIndex < 0 || currentIndex >= transcripts.length - 1;
+    nextButton.disabled =
+      currentIndex < 0 || currentIndex >= transcripts.length - 1;
 
     Array.from(list.children).forEach(function (item, index) {
       const button = item.querySelector("button");

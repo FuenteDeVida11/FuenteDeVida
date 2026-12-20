@@ -4,7 +4,14 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..", "..");
-const skip = new Set(["node_modules", ".git", ".github", ".venv", "python", "prompts"]);
+const skip = new Set([
+  "node_modules",
+  ".git",
+  ".github",
+  ".venv",
+  "python",
+  "prompts",
+]);
 const files = [];
 
 (function walk(dir) {
@@ -20,13 +27,15 @@ function existsExact(target) {
   const rel = path.relative(root, target);
   let current = root;
   for (const part of rel.split(path.sep)) {
-    if (!fs.existsSync(current) || !fs.readdirSync(current).includes(part)) return false;
+    if (!fs.existsSync(current) || !fs.readdirSync(current).includes(part))
+      return false;
     current = path.join(current, part);
   }
   return true;
 }
 
-const refPattern = /(?:src|href|poster|url\()\s*=?\s*["']?([^"')\s#?]+\.(?:webp|png|jpe?g|svg|mp4|css|js|html|json|vtt|txt))/gi;
+const refPattern =
+  /(?:src|href|poster|url\()\s*=?\s*["']?([^"')\s#?]+\.(?:webp|png|jpe?g|svg|mp4|css|js|html|json|vtt|txt))/gi;
 let missing = 0;
 
 for (const file of files) {

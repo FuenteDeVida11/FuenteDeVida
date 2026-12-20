@@ -984,6 +984,11 @@ section.bg-light p {
   grid-column: 1 / -1;
 }
 
+/* Contenedores opcionales (p. ej. Turnstile) que el JS muestra solo si se usan */
+.form-group[hidden] {
+  display: none;
+}
+
 .form-group label {
   font-weight: 700;
   color: var(--dark);

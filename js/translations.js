@@ -147,6 +147,15 @@ window.fdvAddTranslations("es", {
   "visitas.success": "¡Registro enviado correctamente! Te esperamos.",
   "visitas.error":
     "Error al enviar. Intenta de nuevo o contáctanos directamente.",
+  "visitas.errPhone":
+    "El teléfono solo puede tener números, espacios y los signos + ( ) -",
+  "visitas.errCaptcha":
+    "No pudimos verificar que no eres un robot. Intenta de nuevo.",
+  "visitas.errVerify":
+    "Estamos verificando que no eres un robot. Espera unos segundos e intenta de nuevo.",
+  "visitas.errRate":
+    "Ya recibimos un registro con este correo hace poco. ¡Gracias!",
+  "visitas.errInvalid": "Revisa los datos del formulario e intenta de nuevo.",
   "visitas.errBlocked":
     "El servicio de correo bloqueó el envío desde este entorno.",
   "visitas.openSecurity": "Abrir configuración de seguridad en EmailJS",
@@ -332,6 +341,15 @@ window.fdvAddTranslations("en", {
   "visitas.success": "Registration sent! We look forward to seeing you.",
   "visitas.error":
     "Something went wrong. Please try again or contact us directly.",
+  "visitas.errPhone":
+    "The phone number can only contain digits, spaces, and + ( ) -",
+  "visitas.errCaptcha":
+    "We couldn’t verify that you’re not a robot. Please try again.",
+  "visitas.errVerify":
+    "We’re checking that you’re not a robot. Please wait a few seconds and try again.",
+  "visitas.errRate":
+    "We already received a registration with this email recently. Thank you!",
+  "visitas.errInvalid": "Please review the form and try again.",
   "visitas.errBlocked":
     "The email service blocked the request from this environment.",
   "visitas.openSecurity": "Open security settings in EmailJS",

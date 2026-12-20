@@ -68,6 +68,16 @@ function inspect(filePath) {
 
 function inspectHtml(filePath, content) {
   const rel = relative(filePath);
+  if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(content)) {
+    errors.push(`${rel}: html element lacks a language`);
+  }
+
+  for (const match of content.matchAll(/<img\b[^>]*>/gi)) {
+    if (!/\balt=(["'])[^"']*\1/i.test(match[0])) {
+      errors.push(`${rel}: image lacks an alt attribute`);
+    }
+  }
+
   for (const match of content.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
     const reference = match[1].trim();
     if (
@@ -101,7 +111,9 @@ function inspectWorkflow(filePath) {
   const usePattern = /^\s*uses:\s+([^@\s]+)@([^\s#]+)/gm;
   for (const match of content.matchAll(usePattern)) {
     if (!/^[a-f0-9]{40}$/i.test(match[2])) {
-      errors.push(`${relative(filePath)}: action ${match[1]} is not pinned to SHA`);
+      errors.push(
+        `${relative(filePath)}: action ${match[1]} is not pinned to SHA`,
+      );
     }
   }
 }

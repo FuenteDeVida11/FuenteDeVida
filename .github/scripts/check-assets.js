@@ -11,6 +11,7 @@ const skip = new Set([
   ".venv",
   "python",
   "prompts",
+  "_site",
 ]);
 const files = [];
 

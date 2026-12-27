@@ -37,3 +37,6 @@ www/
 
 # Editor
 .vscode/
+
+# Eleventy build output
+_site/

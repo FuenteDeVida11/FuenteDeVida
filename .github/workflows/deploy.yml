@@ -4,7 +4,7 @@ name: Publicar sitio (Eleventy → GitHub Pages)
 # Requiere: Settings → Pages → Source = "GitHub Actions".
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

@@ -27,7 +27,7 @@ HTML + CSS + JS puro, generado con Eleventy (11ty) → `_site/`. Sin framework n
 - Nada de scripts inline: todo JS en `js/` como archivo externo.
 - No usar `innerHTML` con datos externos; crear nodos DOM.
 - Validar (solo si lo pido): `npm run validate`. Generar: `npm run build`. Ver local: `npm start` (http://localhost:8080).
-- Config de Eleventy: `eleventy.config.js`. Publica `.github/workflows/deploy.yml` al hacer push a `master`.
+- Config de Eleventy: `eleventy.config.js`. Publica `.github/workflows/deploy.yml` al hacer push a `main`.
 
 ## Git
-- Rama principal: `master`. No hagas commit ni push sin que lo pida.
+- Rama principal en GitHub: `main` (no `master`). No hagas commit ni push sin que lo pida.

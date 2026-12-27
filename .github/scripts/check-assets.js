@@ -3,7 +3,10 @@
 const fs = require("fs");
 const path = require("path");
 
-const root = path.resolve(__dirname, "..", "..");
+// Carpeta a revisar: la que se pase como argumento (p. ej. _site) o la raíz del repo.
+const root = process.argv[2]
+  ? path.resolve(process.argv[2])
+  : path.resolve(__dirname, "..", "..");
 const skip = new Set([
   "node_modules",
   ".git",

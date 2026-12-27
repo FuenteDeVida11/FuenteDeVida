@@ -33,11 +33,8 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Run security audit and asset check
+      - name: Build, audit and check assets
         run: npm run validate
-
-      - name: Build with Eleventy
-        run: npm run build
 
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5

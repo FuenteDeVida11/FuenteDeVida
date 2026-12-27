@@ -19,16 +19,22 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Run repository security audit
-        run: npm run audit
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
 
-      - name: Check local asset references
-        run: npm run check:assets
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build site, run security audit and check assets
+        run: npm run validate
 
       - name: Run HTML5 Validator
         uses: Cyb3r-Jak3/html5validator-action@6f62a310ddc3c79a97ec2ba0f85253a5ea356688 # v7.2.0
         with:
-          root: .
+          # Valida el sitio ya generado por Eleventy (con menú y pie incluidos).
+          root: _site
           # Only *.html files are checked; CSS/SVG validation stays off to avoid
           # unrelated noise from third-party stylesheets loaded via CDN.
           # Directories that don't contain shippable site markup (future-proofed

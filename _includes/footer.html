@@ -1,0 +1,33 @@
+{% comment %}
+  Pie compartido: nombre, contacto y enlaces de privacidad.
+  Va dentro de <footer>, después del mensaje de invitación (CTA) de cada página.
+{% endcomment %}
+<strong>Fuente de Vida</strong>
+
+<span>2026 Iglesia Apostólica Fuente de Vida – Madison, WI</span>
+
+<div class="footer-contact">
+  <a href="tel:+16082176835" class="fc-phone">
+    <i class="fas fa-phone" aria-hidden="true"></i>
+  </a>
+
+  <a
+    href="https://wa.me/16086181831"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="fc-whatsapp"
+  >
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </a>
+
+  <a href="mailto:pastorfdvjacobocastillo@gmail.com" class="fc-email">
+    <i class="fas fa-envelope" aria-hidden="true"></i>
+  </a>
+</div>
+
+<div class="privacy-links">
+  <a href="{{ pages }}privacidad.html">Privacidad / Privacy</a>
+  <button type="button" data-privacy-preferences>
+    Preferencias / Preferences
+  </button>
+</div>

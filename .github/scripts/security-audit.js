@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..", "..");
-const excluded = new Set([".git", ".venv", "node_modules"]);
+const excluded = new Set([".git", ".venv", "node_modules", "_site"]);
 const textExtensions = new Set([
   ".css",
   ".html",

@@ -33,4 +33,4 @@ jobs:
           # unrelated noise from third-party stylesheets loaded via CDN.
           # Directories that don't contain shippable site markup (future-proofed
           # for a Capacitor/Android project or local tooling) are skipped.
-          blacklist: "node_modules android ios .capacitor dist build www .git .github"
+          blacklist: "node_modules _site android ios .capacitor dist build www .git .github"

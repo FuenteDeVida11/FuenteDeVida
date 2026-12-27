@@ -1,10 +1,15 @@
 {
   "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
     "audit": "node .github/scripts/security-audit.js",
     "check:assets": "node .github/scripts/check-assets.js",
     "validate": "npm run audit && npm run check:assets"
   },
   "dependencies": {
     "motion": "^13.2.0"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0"
   }
 }

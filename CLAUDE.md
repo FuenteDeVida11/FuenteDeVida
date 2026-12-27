@@ -14,6 +14,8 @@ HTML + CSS + JS puro, generado con Eleventy (11ty) → `_site/`. Sin framework n
 
 ## Mapa del proyecto
 - `index.html` — inicio. Resto de páginas en `html/*.html`.
+- `_includes/menu.html` y `_includes/footer.html` — menú y pie compartidos (Liquid). Se usan con `{% include "menu.html", current: "...", mute: true %}`. Aún no los usan: `index.html`, `404.html`, `planifica-tu-visita.html` (tienen menú propio).
+- `_data/sermones.json` — lista de sermones (uno por línea, el más nuevo arriba): `titulo`, `idioma` (Español/Bilingüe), `url` de YouTube y opcional `transcripcion` (slug). `ultimo-sermon.html` la arma con un `{% for %}`.
 - `html/transcripciones/<slug>.html` (ES) y `<slug>-en.html` (EN) — siempre en pares.
 - `css/styles.css` — estilos globales. `css/cell-groups-*.css` — páginas de células.
 - `js/i18n.js` — motor de idioma. Textos en `js/translations.js` (global) y `js/translations-<pagina>.js`.

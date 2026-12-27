@@ -68,7 +68,9 @@ function inspect(filePath) {
 
 function inspectHtml(filePath, content) {
   const rel = relative(filePath);
-  if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(content)) {
+  // Las piezas de _includes/ no son páginas completas: no llevan <html lang>.
+  const isPartial = /^_includes[\\/]/.test(rel);
+  if (!isPartial && !/<html\b[^>]*\blang=["'][^"']+["']/i.test(content)) {
     errors.push(`${rel}: html element lacks a language`);
   }
 
@@ -82,7 +84,8 @@ function inspectHtml(filePath, content) {
     const reference = match[1].trim();
     if (
       /^(?:https?:|mailto:|tel:|data:|javascript:|#)/i.test(reference) ||
-      reference === ""
+      reference === "" ||
+      reference.includes("{{") // plantilla de Eleventy: se revisa en _site
     ) {
       if (/^javascript:/i.test(reference)) {
         errors.push(`${rel}: javascript: URL is not allowed`);
